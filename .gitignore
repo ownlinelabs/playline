@@ -1,0 +1,16 @@
+.env
+data/
+__pycache__/
+*.pyc
+*.pyo
+.DS_Store
+npsso.json
+token.json
+mqtt.json
+live.json
+live-session.json
+snapshots/
+lastplayed/
+timeline/
+dash/
+friends/

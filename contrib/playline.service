@@ -1,0 +1,15 @@
+[Unit]
+Description=Playline PlayStation Dashboard
+After=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/playline
+Environment=PLAYLINE_DATA_DIR=%h/.local/share/playline
+Environment=PLAYLINE_TZ=UTC
+ExecStart=/usr/bin/python3 %h/playline/server.py serve
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target

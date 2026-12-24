@@ -1,0 +1,1652 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Playline — PlayStation Wrapped</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Crect%20width%3D%2224%22%20height%3D%2224%22%20rx%3D%225%22%20fill%3D%22%230070d1%22/%3E%3Cg%20transform%3D%22translate%283%203%29%20scale%28.75%29%22%3E%3Cpath%20fill%3D%22%23fff%22%20d%3D%22M8.984%202.596v17.547l3.915%201.261V6.688c0-.69.304-1.151.794-.991.636.18.76.814.76%201.505v5.875c2.441%201.193%204.362-.002%204.362-3.152%200-3.237-1.126-4.675-4.438-5.827-1.307-.448-3.728-1.186-5.39-1.502zm4.656%2016.241l6.296-2.275c.715-.258.826-.625.246-.818-.586-.192-1.637-.139-2.357.123l-4.205%201.5V14.98l.24-.085s1.201-.42%202.913-.615c1.696-.18%203.785.03%205.437.661%201.848.601%202.04%201.472%201.576%202.072-.465.6-1.622%201.036-1.622%201.036l-8.544%203.107V18.86zM1.807%2018.6c-1.9-.545-2.214-1.668-1.352-2.32.801-.586%202.16-1.052%202.16-1.052l5.615-2.013v2.313L4.205%2017c-.705.271-.825.632-.239.826.586.195%201.637.15%202.343-.12L8.247%2017v2.074c-.12.03-.256.044-.39.073-1.939.331-3.996.196-6.038-.479z%22/%3E%3C/g%3E%3C/svg%3E">
+<style>
+@font-face{font-family:Stencil;src:url(/fonts/stencil.woff2) format("woff2")}
+@font-face{font-family:Orbitron;src:url(/fonts/orbitron.woff2) format("woff2");font-weight:400 900}
+@font-face{font-family:Chakra;src:url(/fonts/chakra-400.woff2) format("woff2");font-weight:400}
+@font-face{font-family:Chakra;src:url(/fonts/chakra-600.woff2) format("woff2");font-weight:600}
+@font-face{font-family:Chakra;src:url(/fonts/chakra-700.woff2) format("woff2");font-weight:700}
+:root{
+  --bg:#0d110a; --panel:#1a2013; --panel2:#222a18; --line:#3d4729;
+  --ink:#eef0dc; --ink2:#d4d8bb; --muted:#aeb393;
+  --cyan:#b5d16b; --pink:#e0a85a; --violet:#9fb878; --hot:#e07a3d;
+  --plat:#b9e6ff; --gold:#ffcc4d; --silver:#dfe5ee; --bronze:#e2945e;
+  --onacc:#1a1a0a;
+  --h0:#232b18; --h1:#3e5124; --h2:#62802f; --h3:#8fae45; --h4:#cfe67a;
+}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.45 Chakra,system-ui,sans-serif;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:linear-gradient(color-mix(in srgb,var(--bg) 55%,transparent),color-mix(in srgb,var(--bg) 70%,transparent)),url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22480%22 height=%22480%22 viewBox=%220 0 480 480%22%3E%3Crect width=%22480%22 height=%22480%22 fill=%22%231c2313%22/%3E%3Cpath fill=%22%232b3a1b%22 d=%22M-20 40c40-30 90-10 120 10s60 50 30 80-90 20-120 0-60-60-30-90zM300 20c50-20 110 0 150 30s30 80-20 90-90-10-120-40-60-60-10-80zM180 220c40-30 100-20 130 10s20 90-30 100-110-10-120-50 0-40 20-60zM380 300c40-20 90 10 100 50s-20 80-70 70-60-40-50-70 0-40 20-50zM20 330c30-30 90-20 110 20s0 90-50 90-80-40-80-70 0-30 20-40z%22/%3E%3Cpath fill=%22%233b3423%22 d=%22M120 120c30-20 80-10 90 20s-10 60-50 60-60-20-60-50 0-20 20-30zM360 160c30-10 70 10 70 40s-30 50-60 40-40-30-30-50 0-20 20-30zM200 380c30-20 80-10 90 20s-20 60-60 60-50-30-50-50 0-20 20-30zM40 240c20-10 50 0 50 20s-20 40-40 40-30-20-30-30 0-20 20-30z%22/%3E%3Cpath fill=%22%2310150a%22 d=%22M250 90c20-15 50-5 50 15s-15 35-40 30-30-25-10-45zM60 160c15-10 40 0 35 20s-25 25-40 15-10-30 5-35zM320 400c20-10 50 5 45 25s-30 30-50 20-15-35 5-45zM430 240c15-10 35 0 35 15s-20 30-35 20-15-25 0-35zM140 300c15-10 35 0 30 20s-25 25-35 15-10-25 5-35z%22/%3E%3Cpath fill=%22%234a5a2a%22 d=%22M90 60c15-10 40-5 40 10s-20 25-35 20-20-20-5-30zM400 90c10-8 30-4 30 8s-15 20-28 15-12-15-2-23zM240 300c12-8 32-4 32 10s-18 22-30 16-14-18-2-26zM110 420c12-8 30-2 28 12s-20 18-30 12-10-16 2-24zM470 420c12-8 30-2 28 12s-20 18-30 12-10-16 2-24z%22/%3E%3C/svg%3E") 0 0/480px 480px}
+main{position:relative;z-index:1;max-width:2200px;margin:0 auto;padding:56px clamp(20px,2.5vw,44px) 80px}
+body.pub main{padding-top:28px}
+h1,h2,h3,.num{font-family:Orbitron,sans-serif;letter-spacing:.02em}
+h2{font:400 28px Stencil,Orbitron,sans-serif;margin:0 0 4px;text-transform:uppercase;letter-spacing:.06em}
+h2 span{color:var(--cyan)}
+h2::before{content:"";display:inline-block;width:10px;height:22px;background:var(--pink);margin-right:12px;vertical-align:-2px}
+.sub{color:var(--muted);margin:0 0 18px;font-size:17px}
+section{margin-top:56px}
+.panel{background:linear-gradient(180deg,color-mix(in srgb,var(--panel2) 95%,transparent),color-mix(in srgb,var(--panel) 95%,transparent));border:1px solid var(--line);border-radius:6px;padding:22px;box-shadow:0 0 0 1px #ffffff05 inset,0 20px 50px -30px #000}
+.grid{display:grid;gap:18px}
+.toolbar{position:fixed;top:12px;right:clamp(20px,2.5vw,44px);z-index:20;display:flex;gap:8px}
+.btn{font:600 15px Chakra;color:var(--ink);background:color-mix(in srgb,var(--panel2) 80%,transparent);border:1px solid var(--line);border-radius:4px;padding:8px 16px;cursor:pointer;backdrop-filter:blur(8px)}
+.btn:hover{border-color:var(--cyan);box-shadow:0 0 14px color-mix(in srgb,var(--cyan) 33%,transparent)}
+.btn.on{background:var(--pink);border-color:var(--pink);color:var(--onacc)}
+
+/* hero */
+.hero{position:relative;overflow:hidden;border-radius:8px;border:1px solid var(--line);padding:18px 24px;display:flex;flex-direction:column;justify-content:center}
+.hero .bgart{position:absolute;inset:0;background-size:cover;background-position:center 30%;filter:saturate(1.2) brightness(.45);transform:scale(1.04)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,color-mix(in srgb,var(--bg) 95%,transparent) 0,color-mix(in srgb,var(--bg) 69%,transparent) 45%,color-mix(in srgb,var(--bg) 19%,transparent) 100%),linear-gradient(0deg,var(--bg) 0,transparent 55%)}
+.hero>*:not(.bgart){position:relative;z-index:2}
+.who{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.avatar{width:76px;height:76px;border-radius:50%;padding:3px;background:var(--pink)}
+.avatar img{width:100%;height:100%;border-radius:50%;display:block;background:#000}
+.kicker{font:700 13px Orbitron;letter-spacing:.25em;color:var(--cyan);text-transform:uppercase}
+.psnid{font:400 clamp(24px,3vw,36px)/1.1 Stencil,Orbitron;letter-spacing:.04em;margin:4px 0 6px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{font:600 14px Chakra;padding:4px 12px;border-radius:4px;border:1px solid var(--line);background:color-mix(in srgb,var(--bg) 67%,transparent);color:var(--ink2)}
+.chip.plus{border-color:var(--gold);color:var(--gold)}
+.chip.live{border-color:#4dff9a;color:#4dff9a}
+.chip.live::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#4dff9a;margin-right:7px;box-shadow:0 0 8px #4dff9a;animation:pulse 1.4s infinite}
+@keyframes pulse{50%{opacity:.25}}
+@media (prefers-reduced-motion:reduce){.chip.live::before{animation:none}.card{transition:none}}
+.level{margin-left:auto;display:flex;align-items:center;gap:16px}
+.ring{width:80px;height:80px;position:relative}.ring svg{width:80px;height:80px}
+.ring svg{transform:rotate(-90deg)}
+.ring .lv{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.ring .lv b{font:900 24px/1 Orbitron;display:block}
+.ring .lv small{font:600 10px Orbitron;color:var(--muted);letter-spacing:.15em}
+.bigstats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.big{padding:16px 18px;border-radius:6px;background:color-mix(in srgb,var(--panel) 95%,transparent);border:1px solid var(--line);backdrop-filter:blur(6px)}
+.big .num{font-size:clamp(28px,3.4vw,44px);font-weight:900;line-height:1.05}
+.big .lbl{color:var(--ink2);font-size:16px;margin-top:4px}
+.big .note{color:var(--muted);font-size:14px}
+.c-cyan{color:var(--cyan);text-shadow:none}.c-pink{color:var(--pink);text-shadow:none}
+.c-violet{color:var(--violet);text-shadow:none}.c-gold{color:var(--gold);text-shadow:none}
+
+/* playtime (top) */
+.ptop{margin-top:22px}
+.pstats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:18px}
+.pstats .big{border-left:4px solid var(--cyan)}
+.pstats .big:nth-child(2){border-left-color:var(--pink)}
+.verdict{display:inline-block;font:400 15px Stencil,Orbitron;letter-spacing:.08em;padding:2px 8px;margin-top:6px;background:var(--pink);color:var(--onacc);border-radius:3px;text-transform:uppercase}
+.topsec{margin-top:40px}
+
+/* trophy cabinet */
+.cabinet{grid-template-columns:repeat(4,1fr)}
+.tier{text-align:center;padding:24px 12px}
+.tier svg{width:62px;height:62px;filter:drop-shadow(0 0 12px currentColor)}
+.tier .num{font-size:40px;font-weight:900;margin-top:8px}
+.tier .lbl{color:var(--ink2);font-weight:600;text-transform:uppercase;letter-spacing:.12em;font-size:15px}
+.ghost{display:grid;grid-template-columns:1.1fr 1fr;gap:18px;margin-top:18px}
+.ghost h3{font-size:22px;margin:0 0 8px;color:var(--plat);text-shadow:none}
+.ghost p{margin:0;color:var(--ink2)}
+.near{display:flex;flex-direction:column;gap:10px}
+.nearrow{display:grid;grid-template-columns:44px 1fr 56px;gap:12px;align-items:center}
+.nearrow img{width:44px;height:44px;border-radius:8px;object-fit:cover;background:#000}
+.bar{height:10px;border-radius:5px;background:#ffffff12;overflow:hidden;margin-top:5px}
+.bar i{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,var(--violet),var(--cyan))}
+.nearrow .pct{font:800 18px Orbitron;text-align:right}
+.ellip{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* hall of fame */
+.fame{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+@media (min-width:1400px){.fame{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.card{position:relative;border-radius:6px;overflow:hidden;background:#000;border:1px solid var(--line);aspect-ratio:3/4;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-4px);box-shadow:0 0 0 2px var(--cyan),0 18px 40px -10px color-mix(in srgb,var(--cyan) 33%,transparent)}
+.card img{width:100%;height:100%;object-fit:cover;display:block}
+.card .noart{position:absolute;inset:0;display:grid;place-items:center;padding:14px;text-align:center;font:700 16px Orbitron;color:var(--muted);background:linear-gradient(135deg,var(--line),var(--panel2))}
+.card .shade{position:absolute;inset:0;background:linear-gradient(0deg,#000000f0 0,#00000080 34%,transparent 60%)}
+.card .rank{position:absolute;top:8px;left:10px;font:900 30px Orbitron;color:#fff;text-shadow:0 0 12px var(--pink),0 2px 0 #000}
+.card .meta{position:absolute;left:12px;right:12px;bottom:10px}
+.card .t{font-weight:700;font-size:16px;line-height:1.2;max-height:2.4em;overflow:hidden}
+.card .h{font:800 20px Orbitron;color:var(--cyan)}
+.card .tp{font-size:14px;color:var(--ink2)}
+.card .plat{position:absolute;top:10px;right:10px;font:700 12px Orbitron;padding:3px 8px;border-radius:6px;background:#000a;border:1px solid #ffffff30}
+
+/* rare */
+.rare{grid-template-columns:repeat(auto-fill,minmax(340px,1fr))}
+@media (min-width:1400px){.rare{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.rt{display:grid;grid-template-columns:72px 1fr;gap:14px;align-items:center;padding:14px;border-radius:6px;background:color-mix(in srgb,var(--bg) 63%,transparent);border:1px solid var(--line)}
+.rt img{width:72px;height:72px;border-radius:10px;object-fit:cover;background:#000}
+.rt .n{font-weight:700;font-size:18px;line-height:1.2}
+.rt .g{color:var(--muted);font-size:15px}
+.rt .r{display:flex;gap:8px;align-items:center;margin-top:4px;font:800 16px Orbitron}
+.rarity{font:700 11px Orbitron;letter-spacing:.08em;padding:3px 7px;border-radius:5px;text-transform:uppercase}
+.r-ultra{background:var(--pink);color:var(--onacc)}.r-very{background:var(--violet);color:var(--onacc)}.r-rare{background:var(--cyan);color:var(--onacc)}.r-common{background:#ffffff22;color:var(--ink2)}
+.dot{width:12px;height:12px;border-radius:50%;display:inline-block;flex:none}
+
+/* charts */
+.heat{overflow-x:auto;padding-bottom:6px}
+.heat svg rect.d{rx:3;ry:3}
+.heat svg rect.d:hover{stroke:#fff;stroke-width:1.5}
+.legend{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:14px;margin-top:10px;justify-content:flex-end}
+.legend i{width:14px;height:14px;border-radius:3px;display:inline-block}
+.two{grid-template-columns:1fr 1fr}
+.chart text{fill:var(--muted);font:600 14px Chakra}
+.chart .val{fill:var(--ink);font:700 14px Orbitron}
+.chart rect.b:hover,.chart rect.hit:hover+rect{filter:brightness(1.4)}
+.chart .gridl{stroke:#ffffff14}
+.tip{position:fixed;z-index:50;pointer-events:none;background:color-mix(in srgb,var(--panel) 95%,transparent);border:1px solid var(--cyan);border-radius:10px;padding:10px 12px;font-size:15px;max-width:320px;box-shadow:0 0 24px color-mix(in srgb,var(--cyan) 25%,transparent);opacity:0;transition:opacity .1s}
+.tip b{font-family:Orbitron}
+.tip .row{display:flex;justify-content:space-between;gap:16px;color:var(--ink2)}
+
+/* facts */
+.facts{grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
+@media (min-width:1200px){.facts{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.fact{padding:20px}
+.fact .k{font:700 13px Orbitron;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.fact .v{font:900 30px/1.15 Orbitron;margin:8px 0 6px}
+.fact .d{color:var(--ink2);font-size:16px}
+
+/* library */
+.libbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.libbar input{flex:1;min-width:220px;font:600 17px Chakra;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.libbar input:focus{outline:none;border-color:var(--cyan)}
+.seg{display:flex;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.seg button{font:600 15px Chakra;color:var(--ink2);background:transparent;border:0;padding:10px 14px;cursor:pointer}
+.seg button.on{background:var(--violet);color:#fff}
+.lib{grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:14px}
+.lib .card .t{font-size:14px}.lib .card .h{font-size:16px}
+.more{margin:18px auto 0;display:block}
+footer{margin-top:60px;color:var(--muted);font-size:14px;text-align:center}
+.loading{display:grid;place-items:center;height:70vh;font:700 22px Orbitron;color:var(--cyan)}
+
+
+/* day view */
+.clickable{cursor:pointer;transition:border-color .15s,box-shadow .15s}
+.clickable:hover{border-color:var(--cyan);box-shadow:0 0 18px -4px color-mix(in srgb,var(--cyan) 53%,transparent)}
+.big .hint{font:700 11px Orbitron;letter-spacing:.14em;color:var(--cyan);text-transform:uppercase;margin-top:4px}
+.chart g[data-day]{cursor:pointer}
+#dayv{position:fixed;inset:0;z-index:40;background:color-mix(in srgb,var(--bg) 96%,transparent);backdrop-filter:blur(6px);overflow:hidden;display:none}
+#dayv.open{display:block}
+body.dv{overflow:hidden}
+.dvw{height:100vh;height:100dvh;max-width:2200px;margin:0 auto;padding:18px clamp(20px,2.5vw,44px) 16px;display:flex;flex-direction:column;gap:14px}
+.dvhead{flex:none;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.dvhead h1{font:400 clamp(22px,2.4vw,32px)/1.1 Stencil,Orbitron;letter-spacing:.05em;margin:0;text-transform:uppercase}
+.dvhead h1 small{display:block;font:700 12px Orbitron;letter-spacing:.25em;color:var(--cyan)}
+.dvnav{display:flex;gap:6px;margin-left:auto}
+.dvnav .btn[disabled]{opacity:.35;cursor:default;box-shadow:none;border-color:var(--line)}
+.dvmain{flex:1;min-height:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;align-items:stretch}
+.dvpie{min-height:0;display:flex;align-items:center;justify-content:center}
+.pie{display:block;width:min(44vw,calc(100vh - 150px));height:auto;aspect-ratio:1/1;overflow:visible}
+.pie path.sl{stroke:var(--bg);stroke-width:5;transition:transform .15s,filter .15s;transform-origin:230px 230px}
+.pie path.sl:hover{transform:scale(1.035);filter:brightness(1.2)}
+.pie .lab{font:900 17px Orbitron;fill:#fff;paint-order:stroke;stroke:#000;stroke-width:5px;stroke-linejoin:round;pointer-events:none}
+.dvright{min-height:0;display:flex;flex-direction:column;gap:12px;justify-content:center}
+.dvstats{flex:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.dvstats .big{padding:10px 14px}
+.dvstats .big .num{font-size:clamp(22px,2.2vw,32px)}
+.dvstats .big .lbl{font-size:15px;margin-top:2px}
+.dvstats .big .note{font-size:13px}
+.dvlist{min-height:0;display:grid;gap:8px}
+.dgr{position:relative;min-height:0;min-width:0;container-type:size;border-radius:6px;overflow:hidden;background:var(--panel);border:1px solid var(--line);border-left:5px solid var(--c)}
+.dgr .th{position:absolute;left:0;top:0;bottom:0;width:100cqh;background:#000}
+.dgr .th img{width:100%;height:100%;object-fit:cover;display:block}
+.dgr .th .noart{position:absolute;inset:0;background:linear-gradient(135deg,var(--line),var(--panel2))}
+.dgr .in{position:absolute;left:100cqh;right:0;top:0;bottom:0;min-width:0;padding:1px 16px 8px;display:flex;flex-direction:column;justify-content:center;gap:0}
+.dgr .in>*{flex-shrink:0}
+.dgr .l1{display:flex;align-items:baseline;gap:12px}
+.dgr .t{flex:1;min-width:0;line-height:1.25;font-weight:700;font-size:clamp(15px,1.3vw,19px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dgr .hh{font:900 clamp(18px,1.8vw,26px)/1 Orbitron;color:var(--c);white-space:nowrap}
+.dgr .hh small{font:700 14px Orbitron;color:var(--muted);margin-left:8px}
+.dgr .meta{color:var(--muted);font-size:14px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dgr .meta b{color:var(--ink2);font-weight:600}
+.dgr .sb{position:absolute;left:16px;right:16px;bottom:3px;height:3px;border-radius:2px;background:#ffffff12;overflow:hidden}
+.dgr .sb i{display:block;height:100%;background:var(--c)}
+/* compact rows (busy weeks): no meta line; the bar becomes a faint fill behind the text so it never crosses it */
+@container (max-height:50px){.dgr .meta{display:none}.dgr .in{padding:0 16px}.dgr .sb{inset:0;height:auto;border-radius:0;background:none}.dgr .sb i{opacity:.16}}
+.dvtro{flex:none;display:flex;align-items:center;gap:8px;min-width:0;overflow:hidden}
+.dvtro .k{font:700 12px Orbitron;letter-spacing:.14em;color:var(--muted);text-transform:uppercase;white-space:nowrap;margin-right:4px}
+.dvtro .ti{position:relative;flex:0 1 44px;min-width:26px;aspect-ratio:1;border-radius:8px;overflow:hidden;border:2px solid var(--tc);background:#000}
+.dvtro .ti img{width:100%;height:100%;object-fit:cover;display:block}
+.dvtro .more{flex:none;font:800 19px Orbitron;color:var(--ink2);white-space:nowrap}
+.dvfoot{flex:none;color:var(--muted);font-size:13px;margin:0}
+[data-game],[data-week]{cursor:pointer}
+.chart g[data-week]{cursor:pointer}
+.dgr:hover{border-color:var(--c);box-shadow:0 0 16px -6px var(--c)}
+.wstrip{flex:none;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.wd{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:6px 8px 8px;display:flex;flex-direction:column;gap:4px}
+.wd[data-day]:hover{border-color:var(--cyan)}
+.wd .wl{display:flex;justify-content:space-between;font:700 12px Orbitron;letter-spacing:.08em;color:var(--muted);text-transform:uppercase}
+.wd .wl b{color:var(--ink);font-weight:800}
+.wd .wb{height:38px;display:flex;align-items:flex-end;border-radius:3px;background:#ffffff08;overflow:hidden}
+.wd .wb i{display:block;width:100%;background:var(--cyan);border-radius:3px 3px 0 0}
+.wd.best .wb i{background:var(--pink)}
+.wd.off{opacity:.45}
+.gvmain{flex:1;min-height:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px}
+.gvart{width:min(34vw,calc(100vh - 150px));aspect-ratio:1/1;align-self:center;border-radius:8px;overflow:hidden;border:1px solid var(--line);background:#000;position:relative;box-shadow:0 30px 60px -30px #000}
+.gvart img{width:100%;height:100%;object-fit:cover;display:block}
+.gvart .noart{position:absolute;inset:0;display:grid;place-items:center;padding:20px;text-align:center;font:700 22px Orbitron;color:var(--muted);background:linear-gradient(135deg,var(--line),var(--panel2))}
+.gvright{min-height:0;display:flex;flex-direction:column;gap:12px}
+.gvpanel{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:12px 16px}
+.gvpanel .kicker{margin-bottom:6px}
+.gvtro{flex:1;min-height:0;display:flex;flex-direction:column}
+.gvtro .grid-i{flex:1;min-height:0;overflow-y:auto;display:flex;flex-wrap:wrap;align-content:flex-start;gap:8px;padding:2px}
+.gvtro .ti{flex:none;width:48px;height:48px;border-radius:8px;overflow:hidden;border:2px solid var(--tc);background:#000}
+.gvtro .ti img{width:100%;height:100%;object-fit:cover;display:block}
+.gvtro .tl{display:flex;gap:14px;flex-wrap:wrap;align-items:center;font:800 15px Orbitron;margin-bottom:8px}
+.gvtro .tl span{display:flex;align-items:center;gap:6px}
+.gvbg{position:fixed;inset:0;z-index:-1;background-size:cover;background-position:center;filter:brightness(.18) saturate(1.2) blur(2px);transform:scale(1.05)}
+#dayv .dvw{position:relative;z-index:1}
+@media (max-width:900px){
+  #dayv{overflow-y:auto}
+  .gvmain{grid-template-columns:1fr}
+  .gvart{width:100%;max-width:420px;margin:0 auto}
+  .gvtro .grid-i{overflow:visible}
+  .wstrip{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .dvw{height:auto;padding:16px}
+  .dvmain{grid-template-columns:1fr}
+  .pie{height:auto;width:100%;max-width:420px;margin:0 auto}
+  .dvstats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .dvlist{height:auto!important;grid-template-rows:none!important;grid-auto-rows:84px}
+  .dvtro{flex-wrap:wrap}
+}
+/* wrapped story mode */
+.wrapbtn{margin-top:12px;font:400 17px Stencil,Orbitron;letter-spacing:.08em;background:var(--pink);color:var(--onacc);border-color:var(--pink);padding:9px 18px}
+.wrapbtn:hover{box-shadow:0 0 22px color-mix(in srgb,var(--pink) 53%,transparent);border-color:#fff}
+#dayv.wrap{background:#000;overflow:hidden}
+.wr{position:absolute;inset:0;overflow:hidden;cursor:pointer;user-select:none}
+.wr .wbg{position:absolute;inset:-30px;background-size:cover;background-position:center;filter:blur(18px) brightness(.32) saturate(1.3);transition:background-image .6s}
+.wr .wbg::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 0,#000a 75%)}
+.wbars{position:absolute;top:14px;left:20px;right:20px;display:flex;gap:6px;z-index:3}
+.wbars i{flex:1;height:5px;border-radius:3px;background:#ffffff30;overflow:hidden}
+.wbars i b{display:block;height:100%;width:0;background:#fff}
+.wbars i.done b{width:100%}
+.wtop{position:absolute;top:30px;left:20px;right:20px;display:flex;justify-content:space-between;align-items:center;z-index:3;font:700 13px Orbitron;letter-spacing:.25em;color:var(--cyan);text-transform:uppercase}
+.wtop .wctl{display:flex;gap:8px}
+.wtop .btn{font-size:14px;padding:6px 12px;letter-spacing:0}
+.ws{position:absolute;inset:80px 6vw 60px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;z-index:2}
+.ws>*{opacity:0;transform:translateY(24px);animation:wup .7s cubic-bezier(.2,.8,.2,1) forwards}
+.ws>*:nth-child(2){animation-delay:.25s}.ws>*:nth-child(3){animation-delay:.6s}.ws>*:nth-child(4){animation-delay:.95s}.ws>*:nth-child(5){animation-delay:1.3s}
+@keyframes wup{to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.ws>*{animation:none;opacity:1;transform:none}}
+.wk{font:700 clamp(14px,1.4vw,20px) Orbitron;letter-spacing:.3em;color:var(--cyan);text-transform:uppercase;margin-bottom:14px}
+.wh{font:400 clamp(34px,5.4vw,84px)/1.05 Stencil,Orbitron;letter-spacing:.03em;text-transform:uppercase;margin:0;max-width:18ch}
+.wbig{font:900 clamp(80px,15vw,230px)/1 Orbitron;color:var(--pink);text-shadow:0 0 60px color-mix(in srgb,var(--pink) 33%,transparent);margin:6px 0}
+.wbig small{font-size:.35em;color:var(--ink2);margin-left:.15em}
+.wp{font-size:clamp(18px,1.8vw,28px);color:var(--ink2);max-width:40ch;margin:14px 0 0;line-height:1.35}
+.wp b{color:var(--ink)}
+.wtag{display:inline-block;font:400 clamp(16px,1.6vw,24px) Stencil,Orbitron;letter-spacing:.08em;padding:4px 14px;background:var(--pink);color:var(--onacc);border-radius:4px;margin-top:18px;text-transform:uppercase}
+.wposter{width:min(30vh,28vw);aspect-ratio:1/1;border-radius:10px;overflow:hidden;box-shadow:0 30px 80px -20px #000,0 0 0 3px var(--cyan);margin-bottom:20px}
+.wposter img{width:100%;height:100%;object-fit:cover;display:block}
+.wtrophy{width:min(22vh,20vw);aspect-ratio:1/1;border-radius:18px;overflow:hidden;border:4px solid var(--tc);box-shadow:0 0 60px -6px var(--tc);margin-bottom:20px;background:#000}
+.wtrophy img{width:100%;height:100%;object-fit:cover;display:block}
+.wtop5{display:flex;gap:clamp(10px,1.4vw,22px);justify-content:center;margin-top:26px;flex-wrap:wrap}
+.wt5{width:clamp(120px,13vw,210px);text-align:left}
+.wt5 .im{position:relative;aspect-ratio:1/1;border-radius:8px;overflow:hidden;background:#000;box-shadow:0 20px 40px -20px #000}
+.wt5 .im img{width:100%;height:100%;object-fit:cover;display:block}
+.wt5 .rk{position:absolute;top:6px;left:8px;font:900 clamp(22px,2.4vw,36px) Orbitron;color:#fff;text-shadow:0 0 12px var(--pink),0 2px 0 #000}
+.wt5 .n{font-weight:700;font-size:clamp(14px,1.2vw,18px);margin-top:8px;line-height:1.2;max-height:2.4em;overflow:hidden}
+.wt5 .v{font:800 clamp(15px,1.3vw,20px) Orbitron;color:var(--cyan)}
+.wsum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;width:min(1100px,100%);margin-top:22px}
+.wsum div{background:color-mix(in srgb,var(--panel) 85%,transparent);border:1px solid var(--line);border-radius:8px;padding:14px 16px;text-align:left}
+.wsum b{display:block;font:900 clamp(24px,2.6vw,40px) Orbitron;color:var(--cyan)}
+.wsum span{color:var(--ink2);font-size:clamp(14px,1.2vw,18px)}
+.wsum .wide{grid-column:span 3;display:flex;align-items:center;gap:16px}
+.wsum .wide img{width:64px;height:64px;border-radius:8px;object-fit:cover}
+.wpaused{position:absolute;bottom:22px;left:0;right:0;text-align:center;z-index:3;font:700 13px Orbitron;letter-spacing:.2em;color:var(--muted)}
+@media (max-width:700px){.wsum{grid-template-columns:repeat(2,minmax(0,1fr))}.wsum .wide{grid-column:span 2}.ws{inset:80px 16px 50px}}
+/* platinum chase */
+.plbtn{margin-top:12px;margin-left:8px;font:400 17px Stencil,Orbitron;letter-spacing:.08em;padding:9px 18px;border-color:var(--plat);color:var(--plat)}
+.plbar{height:8px;border-radius:4px;background:#ffffff14;overflow:hidden;margin-top:6px}
+.plbar i{display:block;height:100%;background:var(--plat)}
+.plg .ezh .c{color:var(--plat)}
+.plinfo{display:grid;grid-template-columns:56px minmax(0,1fr);gap:12px;align-items:center;padding:10px 14px;background:#ffffff06;border-bottom:1px solid var(--line)}
+.plinfo img{width:56px;height:56px;border-radius:8px;border:2px solid var(--plat);object-fit:cover;background:#000}
+.plinfo .n{font-weight:700;font-size:16px}.plinfo .d{color:var(--ink2);font-size:14px}
+.plinfo .lk{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.plinfo .lk a{font:700 12px Chakra;text-decoration:none;color:var(--ink);background:#ffffff10;border:1px solid var(--line);border-radius:4px;padding:3px 8px}
+.plinfo .lk a:hover{border-color:var(--plat);color:var(--plat)}
+.plhard{font:700 12px Chakra;padding:2px 7px;border-radius:4px;margin-left:6px;vertical-align:2px}
+.plhard.e{background:#3fbf6a26;color:#7fe0a0}.plhard.m{background:#e0b04026;color:#f0cd70}.plhard.h{background:#e0505026;color:#ff9a9a}
+/* trophy detail card (click any trophy) */
+[data-trophy]{cursor:pointer}
+.ti[data-trophy]:hover,.ti[data-trophy]:focus-visible{box-shadow:0 0 0 2px var(--tc),0 0 16px -2px var(--tc);outline:none}
+.ezt[data-trophy]:hover{background:#ffffff08}
+.rt[data-trophy]:hover{border-color:var(--cyan)}
+body.tv{overflow:hidden}
+#trov{position:fixed;inset:0;z-index:45;display:none;align-items:center;justify-content:center;padding:20px;background:color-mix(in srgb,var(--bg) 72%,transparent);backdrop-filter:blur(5px)}
+#trov.open{display:flex}
+.tro{position:relative;width:min(820px,100%);max-height:calc(100dvh - 40px);overflow-y:auto;background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--tc);border-radius:10px;padding:22px 28px 22px;box-shadow:0 0 90px -16px var(--tc)}
+.tro-nav{display:flex;gap:6px;justify-content:flex-end;align-items:center;margin-bottom:6px}
+.tro-nav .cnt{color:var(--muted);font:700 13px Orbitron;letter-spacing:.1em;margin-right:auto}
+.tro-nav .btn[disabled]{opacity:.35;cursor:default;box-shadow:none;border-color:var(--line)}
+.tro-top{display:grid;grid-template-columns:160px minmax(0,1fr);gap:26px;align-items:center}
+.tro-ic{width:160px;height:160px;border-radius:18px;overflow:hidden;border:4px solid var(--tc);box-shadow:0 0 44px -6px var(--tc);background:#000}
+.tro-ic img{width:100%;height:100%;object-fit:cover;display:block}
+.tro-k{font:700 13px Orbitron;letter-spacing:.2em;text-transform:uppercase;color:var(--tc);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.tro-n{font-weight:800;font-size:clamp(24px,2.6vw,32px);line-height:1.15;margin:6px 0 8px}
+.tro-d{color:var(--ink2);font-size:19px;line-height:1.4}
+.tro-g{display:inline-block;margin-top:10px;color:var(--cyan);font-weight:700;font-size:17px}
+.tro-g[data-game]:hover{text-decoration:underline}
+.tro-bar{height:12px;border-radius:6px;background:#ffffff12;overflow:hidden;margin-top:20px}
+.tro-bar i{display:block;height:100%;border-radius:6px;background:var(--tc);min-width:4px}
+.tro-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:10px;margin-top:14px}
+.tro-st{background:color-mix(in srgb,var(--bg) 55%,transparent);border:1px solid var(--line);border-radius:6px;padding:12px 14px}
+.tro-st .v{font:800 23px Orbitron;line-height:1.15;color:var(--ink)}
+.tro-st .l{color:var(--muted);font-size:15px;line-height:1.3;margin-top:4px}
+.tro-sk{font:700 13px Orbitron;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:18px 0 8px}
+.tro-strip{display:flex;flex-wrap:wrap;gap:8px}
+.tro-strip .ti{width:54px;height:54px;border-radius:9px;overflow:hidden;border:2px solid var(--tc);background:#000;opacity:.75}
+.tro-strip .ti.on{opacity:1;box-shadow:0 0 0 3px var(--ink)}
+.tro-strip .ti img{width:100%;height:100%;object-fit:cover;display:block}
+.tro-act{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.tro-act a{font:700 15px Chakra;text-decoration:none;color:var(--ink);background:#ffffff10;border:1px solid var(--line);border-radius:4px;padding:8px 14px}
+.tro-act a:hover{border-color:var(--cyan);color:var(--cyan)}
+@media (max-width:640px){.tro{padding:18px}.tro-top{grid-template-columns:1fr;justify-items:center;text-align:center}.tro-k{justify-content:center}.tro-ic{width:130px;height:130px}}
+/* easy trophies */
+.ezbtn{margin-top:12px;margin-left:8px;font:400 17px Stencil,Orbitron;letter-spacing:.08em;padding:9px 18px;border-color:var(--cyan);color:var(--cyan)}
+.ezbar{flex:none;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.ezbar input{flex:1;min-width:220px;font:600 17px Chakra;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:9px 14px}
+.ezbar input:focus{outline:none;border-color:var(--cyan)}
+.ezbar .seg button{padding:9px 14px}
+.ezsum{color:var(--muted);font-size:15px}
+.ezlist{flex:1;min-height:0;overflow-y:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(520px,1fr));grid-auto-rows:max-content;gap:14px;align-content:start;padding-right:4px}
+.ezg{background:var(--panel);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.ezh{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:14px;align-items:center;padding:10px 14px;background:color-mix(in srgb,var(--bg) 50%,transparent);border-bottom:1px solid var(--line)}
+.ezh img{width:64px;height:64px;border-radius:6px;object-fit:cover;background:#000}
+.ezh .t{font-weight:700;font-size:19px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ezh .m{color:var(--muted);font-size:14px}
+.ezh .c{font:900 26px Orbitron;color:var(--cyan);text-align:right;line-height:1}
+.ezh .c small{display:block;font:700 11px Orbitron;letter-spacing:.12em;color:var(--muted)}
+.ezt{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:12px;align-items:center;padding:9px 14px;border-top:1px solid #ffffff0d}
+.ezt:first-of-type{border-top:0}
+.ezt .ic{width:48px;height:48px;border-radius:8px;overflow:hidden;border:2px solid var(--tc);background:#000}
+.ezt .ic img{width:100%;height:100%;object-fit:cover;display:block}
+.ezt .n{font-weight:700;font-size:17px;line-height:1.2}
+.ezt .d{color:var(--ink2);font-size:14px;line-height:1.3}
+.ezt .r{text-align:right;white-space:nowrap}
+.ezt .pct{font:800 17px Orbitron;color:var(--ink)}
+.ezt .pct small{display:block;font:600 11px Chakra;color:var(--muted)}
+.ezt .lk{display:flex;gap:6px;margin-top:5px;justify-content:flex-end}
+.ezt .lk a{font:700 12px Chakra;text-decoration:none;color:var(--ink);background:#ffffff10;border:1px solid var(--line);border-radius:4px;padding:3px 8px}
+.ezt .lk a:hover{border-color:var(--cyan);color:var(--cyan)}
+.ezmore{display:block;width:100%;background:none;border:0;border-top:1px solid #ffffff0d;color:var(--cyan);font:700 14px Chakra;padding:8px;cursor:pointer}
+@media (max-width:700px){.ezlist{grid-template-columns:1fr}.ezt{grid-template-columns:40px minmax(0,1fr)}.ezt .r{grid-column:1/-1;text-align:left}.ezt .lk{justify-content:flex-start}}
+.gvtros{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);grid-template-rows:minmax(0,1fr);gap:12px}
+.gvtros.one{grid-template-columns:minmax(0,1fr)}
+.gvez{flex:1;min-height:0;overflow-y:auto;margin:0 -16px -12px}
+.gvez .ezt{padding:8px 16px}
+@media (max-width:900px){.gvtros{grid-template-columns:1fr;grid-template-rows:none}.gvez{overflow:visible}}
+.tline{flex:none;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:8px 14px 6px}
+.tline .kicker{margin-bottom:6px;font-size:12px}
+.tline .track{position:relative;height:30px;border-radius:4px;background:#ffffff0a}
+.tline .blk{position:absolute;top:0;bottom:0;border-radius:4px;background:var(--c);min-width:4px;box-shadow:0 0 10px -2px var(--c);cursor:pointer}
+.tline .blk:hover{filter:brightness(1.25)}
+.tline .ticks{position:relative;height:18px;margin-top:3px}
+.tline .ticks span{position:absolute;transform:translateX(-50%);font:600 12px Chakra;color:var(--muted);white-space:nowrap}
+.tline .ticks span:first-child{transform:none}
+.tline .now{position:absolute;top:-3px;bottom:-3px;width:2px;background:#fff;box-shadow:0 0 6px #fff}
+.share-only{display:none}body.share .share-only{display:inline}
+body.share .private{display:none!important}
+body.share .toolbar{opacity:.0}
+body.share .toolbar:hover{opacity:1}
+
+@media (max-width:900px){
+  .who{padding-right:0}
+  .bigstats,.cabinet,.pstats{grid-template-columns:repeat(2,1fr)}
+  .ghost,.two{grid-template-columns:1fr}
+  .level{margin-left:0}
+  .hero{padding:24px}
+}
+@media (max-width:520px){main{padding:56px 16px 60px}.fame{grid-template-columns:repeat(2,1fr)}}
+/* game-of-the-day theme (2026-11-13): JS sets the vars above + --gart from the game's art */
+body.gt::before{inset:-60px;background:linear-gradient(color-mix(in srgb,var(--bg) 72%,transparent),color-mix(in srgb,var(--bg) 90%,transparent)),var(--gart) center/cover no-repeat;filter:blur(26px) saturate(1.15)}
+.chip.gotd{border-color:var(--cyan);color:var(--cyan)}
+
+/* friends / squad (2026-11-13) */
+.fstrip{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-bottom:18px}
+.fcard{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:6px;background:var(--panel);border:1px solid var(--line);cursor:pointer;min-width:0}
+.fcard:hover{border-color:var(--cyan);box-shadow:0 0 18px -4px color-mix(in srgb,var(--cyan) 53%,transparent)}
+.fcard.idle{opacity:.55}
+.fav{flex:none;width:52px;height:52px;border-radius:50%;padding:2px;background:var(--line);position:relative}
+.fav img{width:100%;height:100%;border-radius:50%;display:block;background:#000}
+.fav.on{background:#4dff9a;box-shadow:0 0 12px #4dff9a88}
+.fav.on::after{content:"";position:absolute;right:0;bottom:0;width:13px;height:13px;border-radius:50%;background:#4dff9a;border:2px solid var(--panel)}
+.fav.sm{width:32px;height:32px;padding:1px}.fav.sm::after{width:9px;height:9px}
+.fcard .nm{font:700 16px Chakra;color:var(--ink)}
+.fcard .st{font-size:14px;color:var(--muted)}.fcard .st.on{color:#4dff9a}
+.lb{display:flex;flex-direction:column;gap:8px}
+.lbr{display:grid;grid-template-columns:22px 32px minmax(0,1fr) auto;gap:10px;align-items:center;cursor:pointer}
+.lbr .rk{font:800 14px Orbitron;color:var(--muted);text-align:right}
+.lbr .nm{font:600 15px Chakra;display:flex;gap:8px;align-items:baseline;min-width:0}
+.lbr .nm .verdict{margin:0;font-size:11px;padding:1px 6px}
+.lbr .v{font:800 16px Orbitron;color:var(--cyan)}
+.lbr.me .v{color:var(--pink)}
+.lbtabs{display:flex;gap:6px;margin-bottom:10px}.lbtabs .btn{padding:4px 12px;font-size:13px}
+.feed{display:flex;flex-direction:column;max-height:430px;overflow-y:auto}
+.fe{display:grid;grid-template-columns:32px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 2px;border-bottom:1px solid #ffffff0d}
+.fe .tx{font-size:15px;color:var(--ink2)}.fe .tx b{color:var(--ink)}.fe .tx .g{color:var(--cyan);cursor:pointer}
+.fe .tm{font-size:13px;color:var(--muted);white-space:nowrap}
+.fe.big .tx{color:var(--gold)}
+.into{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px}
+.into a{display:block;text-decoration:none;color:var(--ink);border-radius:6px;overflow:hidden;background:var(--panel);border:1px solid var(--line)}
+.into a:hover{border-color:var(--cyan)}
+.into .art{aspect-ratio:1/1;background:#000 center/cover}
+.into .meta{padding:8px 10px;font-size:14px}.into .meta b{display:block;font:700 14px Chakra}
+.into .meta span{color:var(--muted)}
+.gvfr .rows{display:flex;flex-direction:column;gap:6px;max-height:168px;overflow-y:auto}
+.gfr{display:grid;grid-template-columns:32px minmax(0,140px) minmax(0,1fr) 64px 56px;gap:10px;align-items:center;font-size:14px}
+.gfr .nm{font-weight:700;cursor:pointer}.gfr.me .nm{color:var(--pink);cursor:default}
+.gfr .h{font:800 14px Orbitron;text-align:right}.gfr .p{color:var(--muted);text-align:right}
+.fpv{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:16px}
+.fphead{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.fphead .fav{width:84px;height:84px;padding:3px}
+.fpgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.fpg{border-radius:6px;overflow:hidden;background:var(--panel);border:1px solid var(--line)}
+.fpg[data-game],.fpg[data-fgame]{cursor:pointer}.fpg[data-game]:hover,.fpg[data-fgame]:hover{border-color:var(--cyan)}
+.g[data-fgame]{cursor:pointer}
+.fgv .gvfr .rows{max-height:none}.fgv .gvart{max-width:420px}
+/* trophy face-off (#vs=) */
+.gvfrh{display:flex;align-items:center;gap:10px;margin-bottom:6px}.gvfrh .kicker{margin:0}
+.vsbtn{margin-left:auto;font-size:14px;padding:5px 12px;background:var(--pink);border-color:var(--pink);color:var(--onacc);font-weight:700}
+.vsbody{flex:1;min-height:0;display:flex;flex-direction:column;gap:12px}
+.vssb{flex:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.vsc{background:var(--panel);border:1px solid var(--line);border-left:5px solid var(--cyan);border-radius:6px;padding:10px 14px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.vsc.me{border-left-color:var(--pink)}.vsc[data-friend]{cursor:pointer}.vsc[data-friend]:hover{border-color:var(--cyan)}
+.vsc .hd{display:flex;align-items:center;gap:10px;min-width:0}.vsc .hd b{font-size:17px;min-width:0}
+.vsc .rk{margin-left:auto;font:900 20px Orbitron;color:var(--muted)}.vsc.me .rk,.vsc .rk.top{color:var(--pink)}
+.vsc .ct{font:900 26px Orbitron;line-height:1}.vsc .ct small{font:700 15px Orbitron;color:var(--muted)}
+.vsc .bar{margin:0}.vsc .tl{display:flex;gap:10px;font:800 14px Orbitron;flex-wrap:wrap}.vsc .tl span{display:flex;align-items:center;gap:4px}
+.vsc .hh{font-size:15px;color:var(--ink2)}.vsc .hh .w{color:var(--cyan);font-weight:700}.vsc .hh .l{color:var(--pink);font-weight:700}
+.vsf{flex:none;display:flex;gap:6px;flex-wrap:wrap;align-items:center}.vsf .btn{font-size:15px;padding:6px 14px}.vsf .sp{flex:1}
+.vsm{flex:1;min-height:0;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:6px}
+.vsr{display:grid;grid-template-columns:60px minmax(260px,1fr) 104px repeat(var(--np),76px);gap:10px;align-items:center;padding:7px 14px;border-bottom:1px solid var(--line);min-width:max-content}
+.vsr:last-child{border-bottom:0}
+.vsr.hdr{position:sticky;top:0;z-index:2;background:var(--panel2);font:700 12px Orbitron;letter-spacing:.12em;color:var(--muted);text-transform:uppercase}
+.vsr.hdr .vwho{display:flex;flex-direction:column;align-items:center;gap:3px;text-transform:none;letter-spacing:0;font:700 13px Chakra;color:var(--ink2);min-width:0}
+.vsr.hdr .vwho span{max-width:76px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.vsr.hdr .vwho.me span{color:var(--pink)}
+.vsr .ti{width:52px;height:52px;border-radius:8px;overflow:hidden;border:2px solid var(--tc);background:#000;cursor:pointer}
+.vsr .ti img{width:100%;height:100%;object-fit:cover;display:block}
+.vsr .nm{min-width:0}.vsr .nm b{display:block;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vsr .nm span{display:block;color:var(--muted);font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vsr .nm i{font:700 11px Orbitron;font-style:normal;letter-spacing:.08em;color:var(--violet);margin-left:8px}
+.vsr .vrt{font:800 16px Orbitron;text-align:right}.vsr .vrt small{display:block;font:600 12px Chakra;color:var(--muted)}
+.vsk{display:grid;place-items:center;height:44px;border-radius:6px;font:900 20px Orbitron;position:relative}
+.vsk.y{background:color-mix(in srgb,var(--cyan) 22%,transparent);color:var(--cyan)}.vsk.y.me{background:color-mix(in srgb,var(--pink) 25%,transparent);color:var(--pink)}
+.vsk.n{color:#ffffff24}.vsk .cr{position:absolute;top:-6px;right:2px;font-size:15px}
+.vsr.mine{background:color-mix(in srgb,var(--pink) 5%,transparent)}
+.vsl{display:flex;flex-direction:column;gap:4px;max-height:300px;overflow-y:auto}
+.vsl .r{display:grid;grid-template-columns:minmax(0,1fr) 72px 72px 110px;gap:10px;align-items:center;font-size:16px;padding:6px 8px;border-radius:5px;cursor:pointer}
+.vsl .r:hover{background:#ffffff0d}.vsl .r.hd{cursor:default;padding-bottom:0;font-size:13px;color:var(--muted)}.vsl .r.hd:hover{background:none}.vsl .r.hd .v{font:700 13px Chakra}.vsl .r b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vsl .r .v{font:800 15px Orbitron;text-align:right}.vsl .r .v.me{color:var(--pink)}.vsl .r .tag{font-weight:700;text-align:right}
+.vsl .r .tag.w{color:var(--pink)}.vsl .r .tag.l{color:var(--cyan)}.vsl .r .tag.t{color:var(--muted)}
+.fpg .art{aspect-ratio:1/1;background:#000 center/cover}
+.fpg .meta{padding:7px 9px;font-size:13px}.fpg .meta b{display:block;font:700 13px Chakra}
+.chip[data-fplats]{cursor:pointer;border-color:var(--gold);color:var(--gold)}
+.chip[data-fplats]:hover{background:color-mix(in srgb,var(--gold) 18%,transparent)}
+.chip[data-fplats]::after{content:" ▾"}.chip[data-fplats].on::after{content:" ▴"}
+#fplats[hidden]{display:none}
+.fpg .meta .pt{color:var(--gold)}
+.fpg .vs{color:var(--muted)}.fpg .vs .w{color:#4dff9a}.fpg .vs .l{color:var(--hot)}
+</style>
+</head>
+<body>
+<div class="toolbar">
+  <button class="btn" id="shareBtn" title="Hide your PSN ID and controls for screenshots (S)">Share mode</button>
+  <button class="btn" id="refreshBtn" title="Pull fresh data from PSN">Refresh</button>
+</div>
+<main id="app"><div class="loading">Loading your PlayStation life…</div></main>
+<div id="dayv" role="dialog" aria-modal="true" aria-label="Day breakdown"></div>
+<div id="trov" role="dialog" aria-modal="true" aria-label="Trophy details"></div>
+<div class="tip" id="tip"></div>
+
+<script>
+const TZ = Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC";
+const $ = (s, el=document) => el.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const img = (u, w) => u ? `/img?u=${encodeURIComponent(u)}${w ? "&w=" + w : ""}` : "";
+const fmt = n => Math.round(n).toLocaleString();
+const TIERS = {p:["Platinum","var(--plat)"], g:["Gold","var(--gold)"], s:["Silver","var(--silver)"], b:["Bronze","var(--bronze)"]};
+const cupSVG = c => `<svg viewBox="0 0 64 64" style="color:${c}"><path fill="currentColor" d="M18 6h28v6h10v8c0 8-6 14-14 15-2 5-5 8-8 9v8h10v6H20v-6h10v-8c-3-1-6-4-8-9C14 34 8 28 8 20v-8h10zm-4 12v2c0 4 3 8 6 9-1-3-2-7-2-11zm36 0h-4c0 4-1 8-2 11 3-1 6-5 6-9z"/></svg>`;
+const dayKey = iso => new Intl.DateTimeFormat("en-CA",{timeZone:TZ,year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date(iso));
+const niceDate = (iso, opt={month:"short",day:"numeric",year:"numeric"}) => iso ? new Date(iso).toLocaleDateString("en-US",{timeZone:TZ,...opt}) : "—";
+const rarity = r => r == null ? ["", "r-common"] : r < 5 ? ["Ultra rare","r-ultra"] : r < 15 ? ["Very rare","r-very"] : r < 50 ? ["Rare","r-rare"] : ["Common","r-common"];
+
+// tooltip
+const tip = $("#tip");
+function showTip(e, html){ tip.innerHTML = html; tip.style.opacity = 1; moveTip(e); }
+function moveTip(e){ const r = tip.getBoundingClientRect(); let x = e.clientX + 16, y = e.clientY + 16;
+  if (x + r.width > innerWidth - 8) x = e.clientX - r.width - 16; if (y + r.height > innerHeight - 8) y = e.clientY - r.height - 16;
+  tip.style.left = x + "px"; tip.style.top = y + "px"; }
+function hideTip(){ tip.style.opacity = 0; }
+document.addEventListener("mousemove", e => { if (tip.style.opacity == 1) moveTip(e); });
+function bindTips(root){ root.querySelectorAll("[data-tip]").forEach(el => {
+  el.addEventListener("mouseenter", e => showTip(e, el.dataset.tip)); el.addEventListener("mouseleave", hideTip); }); }
+
+// share mode
+const shareBtn = $("#shareBtn");
+function setShare(on){ document.body.classList.toggle("share", on); shareBtn.classList.toggle("on", on); try{localStorage.setItem("psnShare", on?"1":"")}catch(e){} }
+shareBtn.onclick = () => setShare(!document.body.classList.contains("share"));
+document.addEventListener("keydown", e => { if (e.key.toLowerCase()==="s" && e.target.tagName!=="INPUT") setShare(!document.body.classList.contains("share")); });
+try{ if (localStorage.getItem("psnShare")) setShare(true) }catch(e){}
+
+$("#refreshBtn").onclick = async () => {
+  const b = $("#refreshBtn"); b.textContent = "Refreshing…"; b.disabled = true;
+  await fetch("/refresh", {method:"POST"});
+  const poll = setInterval(async () => { const s = await (await fetch("/status")).json();
+    if (!s.running){ clearInterval(poll); b.disabled = false; b.textContent = s.error ? "Refresh failed" : "Refresh"; if (!s.error) load(); } }, 3000);
+};
+
+function cardHTML(g, rank){
+  const pct = g.prog != null ? `${g.prog}% trophies` : "no trophies";
+  const art = g.cover || g.icon;
+  return `<div class="card" data-game="${esc(g.n)}" data-tip="${esc(`<b>${esc(g.n)}</b><div class='row'><span>Played</span><span>${g.h!=null?g.h.toFixed(1)+' h':'—'}</span></div><div class='row'><span>Sessions</span><span>${g.pc||'—'}</span></div><div class='row'><span>Trophies</span><span>${g.earned?g.earned.reduce((a,b)=>a+b,0)+' / '+g.defined.reduce((a,b)=>a+b,0):'—'}</span></div><div class='row'><span>First played</span><span>${niceDate(g.first)}</span></div><div class='row'><span>Last played</span><span>${niceDate(g.last)}</span></div>`)}">
+    ${art ? `<img loading="lazy" src="${img(art, 360)}" alt="">` : `<div class="noart">${esc(g.n)}</div>`}
+    <div class="shade"></div>
+    ${rank ? `<div class="rank">${rank}</div>` : ""}
+    <div class="plat">${esc(g.plat)}</div>
+    <div class="meta"><div class="t">${esc(g.n)}</div>
+      <div class="h">${g.h != null ? fmt(g.h) + " h" : ""}</div><div class="tp">${pct}</div></div></div>`;
+}
+
+function barChart({data, w=820, h=210, color="var(--cyan)", label, tipFn, every=1, highlight, attrs}){
+  const pad = {l:8, r:8, t:22, b:28}, iw = w - pad.l - pad.r, ih = h - pad.t - pad.b;
+  const max = Math.max(...data.map(d => d.v), 1), bw = iw / data.length, gap = Math.min(4, bw * .25);
+  let s = `<svg class="chart" viewBox="0 0 ${w} ${h}" width="100%" role="img" aria-label="${esc(label)}">`;
+  for (const f of [.5, 1]) s += `<line class="gridl" x1="${pad.l}" x2="${w-pad.r}" y1="${pad.t + ih*(1-f)}" y2="${pad.t + ih*(1-f)}"/>`;
+  data.forEach((d, i) => {
+    const bh = Math.max(d.v ? 3 : 0, ih * d.v / max), x = pad.l + i*bw + gap/2, y = pad.t + ih - bh;
+    const c = highlight && highlight(d) ? "var(--pink)" : color;
+    s += `<g data-tip="${esc(tipFn(d))}"${attrs ? attrs(d) : ""}><rect class="hit" x="${pad.l+i*bw}" y="${pad.t}" width="${bw}" height="${ih}" fill="transparent"/>
+      <rect class="b" x="${x}" y="${y}" width="${Math.max(1,bw-gap)}" height="${bh}" rx="${Math.min(4,(bw-gap)/2)}" fill="${c}"/></g>`;
+    if (i % every === 0) s += `<text x="${x + (bw-gap)/2}" y="${h-8}" text-anchor="middle">${esc(d.k)}</text>`;
+  });
+  const mi = data.findIndex(d => d.v === max);
+  if (mi >= 0) s += `<text class="val" x="${pad.l + mi*bw + bw/2}" y="${pad.t + ih - ih - 6}" text-anchor="middle">${fmt(max)}</text>`;
+  return s + `</svg>`;
+}
+
+// ---- game-of-the-day theme (2026-11-13) ----
+// Game of the day = most hours on the latest tracked day that has any play (today if you've played).
+function gameOfDay(D){
+  for (let i = D.daily.length - 1; i >= 0; i--){
+    const e = Object.entries(D.daily[i].games || {}).sort((a,b) => b[1] - a[1])[0];
+    if (e && e[1] > 0) return {name: e[0], date: D.daily[i].date, g: D.games.find(g => g.n === e[0])};
+  }
+  return null;
+}
+const hsl = (h, s, l) => `hsl(${Math.round(h)} ${Math.round(s)}% ${Math.round(l)}%)`;
+async function paletteFrom(url){
+  const im = new Image(); im.src = url; await im.decode();
+  const N = 48, c = document.createElement("canvas"); c.width = c.height = N;
+  const x = c.getContext("2d", {willReadFrequently: true}); x.drawImage(im, 0, 0, N, N);
+  const px = x.getImageData(0, 0, N, N).data, bins = Array(36).fill(0); let ss = 0, n = 0;
+  for (let i = 0; i < px.length; i += 4){
+    const r = px[i]/255, g = px[i+1]/255, b = px[i+2]/255, mx = Math.max(r,g,b), mn = Math.min(r,g,b), d = mx - mn;
+    if (mx < .12) continue;
+    const sat = mx ? d / mx : 0; n++; ss += sat;
+    if (d < .04) continue;
+    let h = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; h = (h * 60 + 360) % 360;
+    bins[Math.floor(h / 10) % 36] += sat * sat * mx;
+  }
+  const sm = bins.map((v, i) => v + .6 * (bins[(i + 35) % 36] + bins[(i + 1) % 36]));
+  const top = sm.indexOf(Math.max(...sm)), far = i => Math.min(Math.abs(i - top), 36 - Math.abs(i - top)) >= 5;
+  let sec = -1; sm.forEach((v, i) => { if (far(i) && (sec < 0 || v > sm[sec])) sec = i; });
+  const h1 = top * 10 + 5, h2 = sec >= 0 && sm[sec] > sm[top] * .18 ? sec * 10 + 5 : (h1 + 32) % 360;
+  const k = Math.max(.1, Math.min(1, (n ? ss / n : 0) * 1.7)), A = 32 + 48 * k;   // colourfulness 0.1–1
+  return {
+    "--bg": hsl(h1, 10 + 24*k, 5), "--panel": hsl(h1, 8 + 20*k, 10), "--panel2": hsl(h1, 8 + 20*k, 13), "--line": hsl(h1, 10 + 24*k, 25),
+    "--ink": hsl(h1, 5 + 25*k, 93), "--ink2": hsl(h1, 5 + 18*k, 85), "--muted": hsl(h1, 6 + 12*k, 72),
+    "--cyan": hsl(h1, A, 66), "--violet": hsl(h1, A * .6, 60), "--pink": hsl(h2, A, 64), "--hot": hsl(h2, A + 10, 56),
+    "--onacc": hsl(h1, 30, 8),
+    "--h0": hsl(h1, 10 + 15*k, 13), "--h1": hsl(h1, A * .7, 22), "--h2": hsl(h1, A * .8, 34), "--h3": hsl(h1, A, 48), "--h4": hsl(h1, A, 70),
+  };
+}
+function applyTheme(t){
+  if (!t) return;
+  const st = document.documentElement.style;
+  for (const [k, v] of Object.entries(t.vars)) st.setProperty(k, v);
+  st.setProperty("--gart", `url("${t.art}")`);
+  document.body.classList.add("gt");
+}
+try { applyTheme(JSON.parse(localStorage.getItem("psnTheme") || "null")); } catch(e){}   // no camo flash on reload
+// Per-game palettes cached by art URL; game pages wear their own game's theme, everything else the game of the day's.
+const THEMES = (() => { try { return JSON.parse(localStorage.getItem("psnThemes") || "{}"); } catch(e){ return {}; } })();
+let themeTok = 0;
+async function themeGame(g, persist){
+  const art = g && (g.bg || g.cover); if (!art) return;
+  const u = img(art, 1600), tok = ++themeTok;
+  let t = THEMES[u];
+  if (!t){
+    try { t = {art: u, game: g.n, vars: await Promise.race([paletteFrom(img(art, 240)), new Promise((_, rej) => setTimeout(rej, 2500))])}; }
+    catch(e){ return; }
+    THEMES[u] = t;
+    const ks = Object.keys(THEMES); if (ks.length > 60) delete THEMES[ks[0]];
+    try { localStorage.setItem("psnThemes", JSON.stringify(THEMES)); } catch(e){}
+  }
+  if (tok !== themeTok) return;   // navigated elsewhere while this one was computing
+  applyTheme(t);
+  if (persist) try { localStorage.setItem("psnTheme", JSON.stringify(t)); } catch(e){}
+}
+const themeForDay = D => themeGame(gameOfDay(D)?.g, true);
+
+// ---------- friends (2026-11-13) — LAN copy only; public gets anonymous fcount ----------
+const normN = s => String(s || "").toLowerCase().replace(/[™®]/g, "").replace(/[^a-z0-9]/g, "");
+const ago = iso => { if (!iso) return "—"; const m = (Date.now() - new Date(iso)) / 6e4;
+  return m < 60 ? Math.max(1, Math.round(m)) + "m ago" : m < 1440 ? Math.round(m/60) + "h ago" : m < 1440*14 ? Math.round(m/1440) + "d ago"
+    : m < 1440*365 ? niceDate(iso, {month:"short", day:"numeric"}) : niceDate(iso, {month:"short", year:"numeric"}); };
+const FR = () => DATA && DATA.friends;
+const favHTML = (f, sm) => `<div class="fav${f.on ? " on" : ""}${sm ? " sm" : ""}">${f.avatar ? `<img loading="lazy" src="${img(f.avatar)}" alt="">` : ""}</div>`;
+const meF = () => ({name: "You", avatar: DATA.profile.avatar, on: !!DATA.profile.playing, me: true});
+const fStatus = f => f.on ? (f.game ? `Playing ${esc(f.game)}` : `Online · ${esc(f.pf || "")}`) : `Last on ${ago(f.lastOn)}`;
+const owns = n => DATA.games.find(g => normN(g.n) === normN(n));
+const gLink = n => { const g = owns(n); return g ? `<span class="g" data-game="${esc(g.n)}">${esc(n)}</span>` : `<span class="g" data-fgame="${esc(n)}">${esc(n)}</span>`; };
+function feedText(e, f){
+  const nm = `<b>${esc(f.name)}</b>`;
+  switch (e.k){
+    case "played": return `${nm} played ${gLink(e.g)}${e.h ? ` · +${e.h}h` : ""}`;
+    case "started": return `${nm} started ${gLink(e.g)}`;
+    case "trophies": return `${nm} earned ${e.n} troph${e.n === 1 ? "y" : "ies"} in ${gLink(e.g)}`;
+    case "plat": return `🏆 ${nm} got the <b>platinum</b> in ${gLink(e.g)}`;
+    case "level": return `${nm} hit trophy level <b>${e.n}</b>`;
+    case "passed": return `⚔️ ${nm} passed you in ${gLink(e.g)} · ${e.h}h vs your ${e.jh}h`;
+    case "youpassed": return `💪 You passed ${nm} in ${gLink(e.g)} · ${e.jh}h vs ${e.h}h`;
+  }
+  return "";
+}
+function squadHTML(D, verdict){
+  const F = D.friends; if (!F || !F.list.length) return "";
+  const L = F.list.map((f, i) => ({...f, i})), rec = f => f.on ? "9" : (f.lastOn || "");
+  const strip = [...L].sort((a, b) => rec(b) < rec(a) ? -1 : 1);
+  const stale = f => !f.on && (!f.lastOn || Date.now() - new Date(f.lastOn) > 90 * 864e5);
+  const sinceTxt = niceDate(F.since + "T12:00:00Z", {month:"short", day:"numeric"});
+  const wkRows = F.myWk == null ? null : [{...meF(), v: F.myWk}, ...L.map(f => ({...f, v: f.wk || 0}))].sort((a, b) => b.v - a.v);
+  const myTot = D.games.reduce((a, g) => a + (g.h || 0), 0);
+  const allRows = [{...meF(), v: myTot}, ...L.map(f => ({...f, v: f.tot}))].sort((a, b) => b.v - a.v);
+  const lb = (rows, tag) => { const mx = Math.max(1, ...rows.map(r => r.v)); return `<div class="lb">${rows.map((r, k) => `
+    <div class="lbr${r.me ? " me" : ""}"${r.me ? "" : ` data-friend="${r.i}"`}><span class="rk">${k + 1}</span>${favHTML(r, true)}
+      <div><div class="nm"><span class="ellip">${esc(r.name)}</span>${tag && r.v > 0 ? `<span class="verdict">${verdict(r.v)}</span>` : ""}</div>
+      <div class="bar"><i style="width:${(r.v / mx * 100).toFixed(1)}%;background:${r.me ? "var(--pink)" : "var(--cyan)"}"></i></div></div>
+      <span class="v">${r.v >= 100 ? fmt(r.v) : r.v.toFixed(1)}h</span></div>`).join("")}</div>`; };
+  const feed = F.feed.length ? F.feed.map(e => { const f = L[e.f]; if (!f) return ""; return `<div class="fe${e.k === "plat" || e.k === "passed" ? " big" : ""}">
+      <span data-friend="${f.i}" style="cursor:pointer">${favHTML(f, true)}</span><div class="tx">${feedText(e, f)}</div><span class="tm">${ago(e.t)}</span></div>`; }).join("")
+    : `<p class="sub">Nothing yet. Trophies, platinums and overtakes show up here as they happen.</p>`;
+  return `<section class="private squad">
+    <h2>The <span>squad</span></h2><p class="sub">Your ${L.length} PSN friends. Status updates every 10 min, everything else every 2 h. Click anyone for their page.</p>
+    <div class="fstrip">${strip.map(f => `<div class="fcard${stale(f) ? " idle" : ""}" data-friend="${f.i}">${favHTML(f)}<div style="min-width:0">
+      <div class="nm ellip">${esc(f.name)}</div><div class="st ellip${f.on ? " on" : ""}">${fStatus(f)}</div></div></div>`).join("")}</div>
+    <div class="grid two">
+      <div class="panel"><div class="lbtabs"><button class="btn${wkRows ? " on" : ""}" data-lb="wk"${wkRows ? "" : " disabled"}>This week</button><button class="btn${wkRows ? "" : " on"}" data-lb="all">All-time</button></div>
+        <div class="kicker" data-lbk="wk"${wkRows ? "" : " hidden"}>Who's got the part-time job · ${F.partial ? `since ${sinceTxt}` : "last 7 days"}</div>
+        <div class="kicker" data-lbk="all"${wkRows ? " hidden" : ""}>All-time PS4/PS5 hours${wkRows ? "" : ` · weekly race starts ${niceDate(new Date(new Date(F.since + "T12:00:00Z").getTime() + 864e5).toISOString(), {month:"short", day:"numeric"})}`}</div>
+        <div data-lbp="wk"${wkRows ? "" : " hidden"}>${wkRows ? lb(wkRows, !F.partial) : ""}</div>
+        <div data-lbp="all"${wkRows ? " hidden" : ""}>${lb(allRows)}</div></div>
+      <div class="panel"><div class="kicker" style="margin-bottom:6px">Squad feed</div><div class="feed">${feed}</div></div>
+    </div>
+    ${F.into.length ? `<h2 style="margin-top:36px">Your friends are <span>into</span></h2><p class="sub">Games your friends played in the last 60 days that you've never touched. Click for the PS Store.</p>
+    <div class="into">${F.into.map(x => `<a href="https://store.playstation.com/en-us/search/${encodeURIComponent(x.n)}" target="_blank" rel="noopener">
+      <div class="art" style="background-image:url('${img(x.img, 360)}')"></div><div class="meta"><b class="ellip">${esc(x.n)}</b>
+      <span>${x.who.map(([i, h]) => `${esc(L[i]?.name)} · ${h >= 10 ? Math.round(h) : h.toFixed(1)}h`).join(", ")}</span></div></a>`).join("")}</div>` : ""}
+  </section>`;
+}
+function gameFriendsPanel(g){
+  if (DATA.fcount){ const n = DATA.fcount[normN(g.n)]; return n ? `<div class="gvpanel"><div class="gvfrh" style="margin:0"><div class="kicker">👥 ${n} of my friends play this too</div>${g.defined ? `<button class="btn vsbtn" data-vs="${esc(g.n)}" title="Trophy by trophy: who has what">⚔ Compare trophies</button>` : ""}</div></div>` : ""; }
+  const F = FR(); if (!F) return "";
+  const rows = (F.byGame[normN(g.n)] || []).map(([i, h, p, last, plat]) => ({f: {...F.list[i], i}, h, p, plat}));
+  if (!rows.length) return `<div class="gvpanel private"><div class="kicker" style="margin:0">None of your friends play this one</div></div>`;
+  rows.push({f: meF(), h: g.h || 0, p: g.prog, plat: g.earned ? g.earned[0] : 0, me: true});
+  rows.sort((a, b) => b.h - a.h);
+  const mx = Math.max(1, ...rows.map(r => r.h)), rank = rows.findIndex(r => r.me) + 1;
+  const vsb = g.defined && rows.some(r => !r.me && r.p != null) ? `<button class="btn vsbtn" data-vs="${esc(g.n)}" title="Trophy by trophy: who has what">⚔ Compare trophies</button>` : "";
+  return `<div class="gvpanel gvfr private"><div class="gvfrh"><div class="kicker">Friends · you're #${rank} of ${rows.length} on hours</div>${vsb}</div><div class="rows">${rows.map(r => `
+    <div class="gfr${r.me ? " me" : ""}">${favHTML(r.f, true)}<span class="nm ellip"${r.me ? "" : ` data-friend="${r.f.i}"`}>${esc(r.f.name)}</span>
+      <div class="bar" style="margin:0"><i style="width:${(r.h / mx * 100).toFixed(1)}%;background:${r.me ? "var(--pink)" : "var(--cyan)"}"></i></div>
+      <span class="h">${r.h >= 100 ? fmt(r.h) : r.h.toFixed(1)}h</span><span class="p">${r.p != null ? (r.plat ? "🏆 " : "") + r.p + "%" : "—"}</span></div>`).join("")}</div></div>`;
+}
+// ---------- Trophy face-off (#vs=<game>, LAN only; data from /vs, 2026-12-04) ----------
+const VS = {tok: 0, d: null, g: null, f: "all", s: "common"};
+function vsShell(g, body, tok){
+  return `<div class="dvw vsv" data-tok="${tok}">
+    <div class="dvhead"><h1><small>Trophy face-off · you vs the squad</small>${esc(g.n)}</h1>${navBtns(undefined, undefined, `<button class="btn" data-game="${esc(g.n)}" title="Back to the game page">‹ Game page</button>`)}</div>
+    <div class="vsbody">${body}</div>
+    <p class="dvfoot">PS4 and PS5 versions are merged by trophy name · 👑 = got it first · click a trophy for details${FR() && !document.body.classList.contains("share") ? ", a friend for their page" : " · friends are anonymous here"} · friends' trophies refresh every 2 hours · Esc closes.</p>
+  </div>`;
+}
+function openVs(name){
+  const g = DATA.games.find(x => x.n === name);
+  if (!g || !(FR() || DATA.public)) return closeDay();
+  const tok = ++VS.tok, anon = !FR() || document.body.classList.contains("share");
+  VS.g = g; VS.d = null; VS.f = "all";
+  showView(vsShell(g, `<p class="sub">Loading the squad's trophies…</p>`, tok), {bg: g.bg || g.cover});
+  fetch("/vs?g=" + encodeURIComponent(name) + (anon ? "&anon=1" : ""), {cache: "no-store"}).then(r => r.json()).then(d => {
+    if (!document.querySelector(`#dayv .vsv[data-tok="${tok}"]`)) return;   // navigated away
+    if (!d || !d.rows.length) return vsBody(`<p class="sub">No trophy list for this game.</p>`);
+    VS.d = d; vsRender();
+  }).catch(() => { if (document.querySelector(`#dayv .vsv[data-tok="${tok}"]`)) vsBody(`<p class="sub">Couldn't load the comparison. Try again in a bit.</p>`); });
+}
+function vsBody(html){ const b = $("#dayv .vsbody"); if (b){ b.innerHTML = html; bindTips(b); } }
+function vsPeople(){
+  const d = VS.d, g = VS.g, F = FR();
+  const cnt = who => { const tc = {p:0, g:0, s:0, b:0}; let n = 0; for (const r of d.rows) if (who(r)) { n++; tc[r.t]++; } return {n, tc}; };
+  const me = {...meF(), me: true, key: "me", p: g.prog, plat: g.earned ? g.earned[0] : 0, synced: true, ...cnt(r => r.me)};
+  const fr = d.people.map(p => ({...(d.anon ? {name: p.name, on: false} : F.list[p.f]), i: d.anon ? null : p.f, key: p.f, p: p.p, plat: p.plat, synced: p.synced, ...cnt(r => r.who[p.f] != null)}));
+  return [me, ...fr].sort((a, b) => b.n - a.n || (b.p || 0) - (a.p || 0));
+}
+function vsRender(){
+  const d = VS.d, P = vsPeople(), total = d.rows.length;
+  const has = (r, p) => p.me ? !!r.me : r.who[p.key] != null;
+  const fr = P.filter(p => !p.me);
+  const anyF = r => fr.some(p => has(r, p));
+  const F = {
+    all: ["All", () => true],
+    miss: ["You're missing", r => !r.me && anyF(r)],
+    only: ["Only you", r => r.me && !anyF(r)],
+    none: ["Nobody yet", r => !r.me && !anyF(r)],
+  };
+  const sorts = {common: ["Most common", (a, b) => (b.r ?? -1) - (a.r ?? -1)], rare: ["Rarest", (a, b) => (a.r ?? 101) - (b.r ?? 101)], order: ["Game order", () => 0]};
+  const rows = d.rows.filter(F[VS.f][1]).slice().sort(sorts[VS.s][1]);
+  const mx = Math.max(1, total);
+  const card = (p, rank) => {
+    const lead = p.me ? "" : (() => { const up = d.rows.filter(r => has(r, p) && !r.me).length, dn = d.rows.filter(r => r.me && !has(r, p)).length;
+      return `<div class="hh"><span class="w">${up}</span> you don't have · <span class="l">${dn}</span> they don't</div>`; })();
+    return `<div class="vsc${p.me ? " me" : ""}"${p.me || p.i == null ? "" : ` data-friend="${p.i}"`}>
+      <div class="hd">${favHTML(p, true)}<b class="ellip">${esc(p.name)}</b><span class="rk${rank === 1 ? " top" : ""}">#${rank}</span></div>
+      <div class="ct">${p.synced ? p.n : "…"}<small> / ${total}${p.plat ? " · 🏆" : ""}</small></div>
+      <div class="bar"><i style="width:${(p.n / mx * 100).toFixed(1)}%;background:${p.me ? "var(--pink)" : "var(--cyan)"}"></i></div>
+      <div class="tl">${["p","g","s","b"].map(k => `<span><i class="dot" style="background:${TIERS[k][1]}"></i>${p.tc[k]}</span>`).join("")}<span style="color:var(--muted);margin-left:auto">${p.p != null ? p.p + "%" : ""}</span></div>
+      ${p.synced ? lead : `<div class="hh">Still syncing their trophies…</div>`}</div>`;
+  };
+  const first = r => { if (d.anon) return r.fw ?? null; let best = null, who = null; const c = [];
+    if (r.me) c.push(["me", r.me]); for (const p of fr) { const w = r.who[p.key]; if (w) c.push([p.key, w]); }
+    if (c.length < 2) return null; for (const [k, w] of c) if (!best || w < best) { best = w; who = k; } return who; };
+  const tObj = r => r._t || (r._t = (r.me && DATA.trophies.find(t => t.g === VS.g.n && t.n === r.n)) || {g: VS.g.n, t: r.t, n: r.n, d: r.d, i: r.i, r: r.r});
+  const when = w => w ? niceDate(w) : d.anon ? "✓" : "date hidden";
+  const cell = (r, p, fw) => { const w = p.me ? r.me : r.who[p.key];
+    return w != null ? `<div class="vsk y${p.me ? " me" : ""}" data-tip="${esc(`<b>${esc(p.name)}</b><div class='row'><span>Earned</span><span>${when(w)}</span></div>${fw === p.key ? "<div style='color:var(--pink)'>👑 First in the squad</div>" : ""}`)}">✓${fw === p.key ? `<span class="cr">👑</span>` : ""}</div>` : `<div class="vsk n">·</div>`; };
+  const nums = Object.fromEntries(Object.entries(F).map(([k, [, fn]]) => [k, d.rows.filter(fn).length]));
+  vsBody(`<div class="vssb">${P.map((p, i) => card(p, i + 1)).join("")}</div>
+    <div class="vsf">${Object.entries(F).map(([k, [l]]) => `<button class="btn${VS.f === k ? " on" : ""}" data-vsf="${k}">${l} · ${nums[k]}</button>`).join("")}
+      <span class="sp"></span>${Object.entries(sorts).map(([k, [l]]) => `<button class="btn${VS.s === k ? " on" : ""}" data-vss="${k}">${l}</button>`).join("")}</div>
+    <div class="vsm" style="--np:${P.length}">
+      <div class="vsr hdr"><span></span><span>Trophy</span><span style="text-align:right">Players</span>${P.map(p => `<div class="vwho${p.me ? " me" : ""}">${favHTML(p, true)}<span>${esc(p.me ? "You" : p.name)}</span></div>`).join("")}</div>
+      ${rows.length ? rows.map(r => { const fw = first(r); return `<div class="vsr${r.me ? " mine" : ""}">
+        <div class="ti" style="--tc:${TIERS[r.t][1]}"${tAttr(tObj(r))}>${r.i ? `<img loading="lazy" src="${img(r.i)}" alt="">` : ""}</div>
+        <div class="nm"><b>${esc(r.n || "Hidden trophy")}${r.dlc ? "<i>DLC</i>" : ""}</b><span>${esc(r.d || "")}</span></div>
+        <div class="vrt">${r.r != null ? r.r.toFixed(1) + "%" : "—"}<small>${TIERS[r.t][0]}</small></div>
+        ${P.map(p => cell(r, p, fw)).join("")}</div>`; }).join("") : `<p class="sub" style="padding:16px">Nothing here.</p>`}
+    </div>`);
+}
+
+function openFriendGame(name){
+  const F = FR(); if (!F) return closeDay();
+  const k = normN(name), own = owns(name); if (own) { location.hash = "game=" + encodeURIComponent(own.n); return; }
+  let art = null, nm = name;
+  for (const f of F.list) for (const g of [...f.recent, ...f.top]) if (normN(g.n) === k && g.img){ art = g.img; nm = g.n; }
+  if (!art) { const x = F.into.find(x => normN(x.n) === k); if (x) { art = x.img; nm = x.n; } }
+  const rows = (F.byGame[k] || []).map(([i, h, p, last, plat]) => ({f: {...F.list[i], i}, h, p, last, plat})).sort((a, b) => b.h - a.h);
+  if (!rows.length && !art) return closeDay();
+  const tot = rows.reduce((a, r) => a + r.h, 0), mx = Math.max(1, ...rows.map(r => r.h));
+  const lastR = rows.filter(r => r.last).sort((a, b) => a.last < b.last ? 1 : -1)[0];
+  const best = rows.filter(r => r.p != null).sort((a, b) => b.p - a.p)[0];
+  const hh = h => h >= 100 ? fmt(h) : h.toFixed(1);
+  showView(`<div class="dvw fgv">
+    <div class="dvhead"><h1><small>Not in your library · friends' game</small>${esc(nm)}</h1>${navBtns(undefined, undefined,
+      `<a class="btn" href="https://store.playstation.com/en-us/search/${encodeURIComponent(nm)}" target="_blank" rel="noopener">PS Store ↗</a>`)}</div>
+    <div class="gvmain">
+      <div class="gvart">${art ? `<img src="${img(art, 900)}" alt="">` : `<div class="noart">${esc(nm)}</div>`}</div>
+      <div class="gvright">
+        <div class="dvstats">
+          <div class="big"><div class="num c-cyan">${hh(tot)}h</div><div class="lbl">squad hours</div><div class="note">all-time, all friends</div></div>
+          <div class="big"><div class="num c-pink">${rows.length}</div><div class="lbl">friend${rows.length === 1 ? "" : "s"} play it</div><div class="note">of ${F.list.length} in the squad</div></div>
+          <div class="big"><div class="num c-violet">${best ? best.p + "%" : "—"}</div><div class="lbl">best trophy progress</div><div class="note ellip">${best ? esc(best.f.name) + (best.plat ? " · 🏆 platinum" : "") : "&nbsp;"}</div></div>
+          <div class="big"><div class="num c-gold" style="font-size:clamp(18px,1.6vw,24px);line-height:1.5">${lastR ? ago(lastR.last) : "—"}</div><div class="lbl">last played</div><div class="note ellip">${lastR ? "by " + esc(lastR.f.name) : "&nbsp;"}</div></div>
+        </div>
+        <div class="gvpanel gvfr private"><div class="kicker">Who plays it · hours and trophy progress</div><div class="rows">${rows.map(r => `
+          <div class="gfr">${favHTML(r.f, true)}<span class="nm ellip" data-friend="${r.f.i}">${esc(r.f.name)}</span>
+            <div class="bar" style="margin:0"><i style="width:${(r.h / mx * 100).toFixed(1)}%;background:var(--cyan)"></i></div>
+            <span class="h">${hh(r.h)}h</span><span class="p">${r.p != null ? (r.plat ? "🏆 " : "") + r.p + "%" : "—"}</span></div>`).join("")}</div></div>
+      </div></div>
+    <p class="dvfoot">You've never played this one, so there are no hours or trophies of yours here · click a friend to open their page · Esc closes.</p>
+  </div>`, {bg: art});
+}
+function openFriend(i){
+  const F = FR(), f = F && F.list[i]; if (!f) return closeDay();
+  const card = (g, sub) => { const mine = owns(g.n); const vs = mine && mine.h != null && g.h != null ? `you ${mine.h >= 10 ? Math.round(mine.h) : mine.h.toFixed(1)}h` : "";
+    return `<div class="fpg"${mine ? ` data-game="${esc(mine.n)}"` : ` data-fgame="${esc(g.n)}"`}><div class="art" style="background-image:url('${img(g.img, 300)}')"></div>
+      <div class="meta"><b class="ellip">${esc(g.n)}</b><span>${sub}</span>${vs ? `<div class="vs">${vs} · <span class="${mine.h >= g.h ? "w" : "l"}">${mine.h >= g.h ? "you lead" : "they lead"}</span></div>` : ""}</div></div>`; };
+  const hh = h => h >= 10 ? fmt(h) + "h" : h.toFixed(1) + "h";
+  const ev = F.feed.filter(e => e.f === i).slice(0, 12);
+  const prevF = i > 0 ? "#friend=" + (i - 1) : null, nextF = i < F.list.length - 1 ? "#friend=" + (i + 1) : null;
+  const shared = Object.values(F.byGame).filter(r => r.some(x => x[0] === i)).length;
+  const h2h = [];
+  for (const g of DATA.games) { if (!g.defined || g.prog == null) continue;
+    const x = (F.byGame[normN(g.n)] || []).find(x => x[0] === i); if (!x || x[2] == null) continue;
+    h2h.push({g, me: g.prog, them: x[2], last: x[3] > (g.last || "") ? x[3] : (g.last || "")}); }
+  h2h.sort((a, b) => a.last < b.last ? 1 : -1);
+  const wins = h2h.filter(x => x.me > x.them).length;
+  const h2hHTML = h2h.length ? `<div class="gvpanel"><div class="kicker">Trophy head-to-head · you lead ${wins} of ${h2h.length} shared games · click one to compare trophy by trophy</div><div class="vsl"><div class="r hd"><span></span><span class="v me">You</span><span class="v">${esc(f.name.length > 9 ? "Them" : f.name)}</span><span></span></div>${h2h.map(x => `
+    <div class="r" data-vs="${esc(x.g.n)}" title="Compare trophy by trophy"><b>${esc(x.g.n)}</b><span class="v me">${x.me}%</span><span class="v">${x.them}%</span>
+      ${(() => { const [c, l] = x.me > x.them ? ["w", "you lead"] : x.me < x.them ? ["l", "they lead"] : ["t", "tied"]; return `<span class="tag ${c}">${l}</span>`; })()}</div>`).join("")}</div></div>` : "";
+  showView(`<div class="dvw">
+    <div class="dvhead"><h1><small>PSN friend</small>${esc(f.name)}</h1>${navBtns(prevF, nextF)}</div>
+    <div class="fpv">
+      <div class="fphead">${favHTML(f)}<div><div class="chips">
+        <span class="chip${f.on ? " live" : ""}">${fStatus(f)}</span>${f.plus ? `<span class="chip plus">PS Plus</span>` : ""}
+        ${f.level ? `<span class="chip">Trophy level ${f.level}</span>` : ""}${f.counts ? `<span class="chip"${f.plats?.length ? ` data-fplats role="button" title="Show which games"` : ""}>🏆 ${f.counts[0]} platinums · ${fmt(f.counts.reduce((a, b) => a + b, 0))} trophies</span>` : ""}
+        <span class="chip">${fmt(f.tot)}h across ${f.ngames} games</span>${f.wk != null ? `<span class="chip">${f.wk.toFixed(1)}h ${F.partial ? "since " + niceDate(F.since + "T12:00:00Z", {month:"short", day:"numeric"}) : "this week"}</span>` : ""}
+      </div></div></div>
+      ${f.plats?.length ? `<div class="gvpanel" id="fplats" hidden><div class="kicker">🏆 Platinums · ${f.plats.length} · newest first · click a game for details</div><div class="fpgrid">${f.plats.map(p => {
+        const mine = owns(p.n), both = mine?.earned?.[0] > 0;
+        return card(p, `<span class="pt">🏆 ${niceDate(p.at)}</span> · ${p.pf.join("/")}${p.h ? " · " + hh(p.h) : ""}${both ? " · you have it too" : ""}`); }).join("")}</div></div>` : ""}
+      <div class="gvpanel"><div class="kicker">Recently played</div><div class="fpgrid">${f.recent.map(g => card(g, `${ago(g.last)} · ${hh(g.h)}`)).join("")}</div></div>
+      ${h2hHTML}
+      <div class="gvpanel"><div class="kicker">Most played all-time</div><div class="fpgrid">${f.top.map(g => card(g, hh(g.h))).join("")}</div></div>
+      ${ev.length ? `<div class="gvpanel"><div class="kicker">Activity</div><div class="feed" style="max-height:none">${ev.map(e => `<div class="fe"><span>${favHTML(f, true)}</span><div class="tx">${feedText(e, f)}</div><span class="tm">${ago(e.t)}</span></div>`).join("")}</div></div>` : ""}
+    </div>
+    <p class="dvfoot">${shared} games in common with you (owned or trophied) · click any game for details · ←/→ for the next friend · Esc closes.</p>
+  </div>`, {prev: prevF, next: nextF});
+}
+
+let DATA = null;
+function render(D){
+  DATA = D;
+  if (D.public){ setShare(true); document.body.classList.add("pub"); document.querySelector(".toolbar").remove(); }
+  const P = D.profile, G = D.games, T = D.trophies.filter(t => t.at);
+  const played = G.filter(g => g.h != null);
+  const totalH = played.reduce((a, g) => a + g.h, 0);
+  const totalT = P.counts.reduce((a, b) => a + b, 0);
+  const top = played[0];
+  const GD = gameOfDay(D), gdArt = GD?.g && (GD.g.bg || GD.g.cover);
+  const bgArt = gdArt || (top && (top.bg || top.cover));
+
+  // trophy day buckets
+  const byDay = {};
+  for (const t of T){ const k = dayKey(t.at); (byDay[k] ||= []).push(t); }
+  const days = Object.keys(byDay).sort();
+  let best = days.reduce((a, k) => byDay[k].length > (byDay[a]?.length||0) ? k : a, days[0]);
+  // longest streak of trophy days
+  let streak = 0, cur = 0, prev = null, sEnd = null;
+  for (const k of days){ const d = new Date(k + "T12:00:00Z"); cur = prev && (d - prev) / 864e5 === 1 ? cur + 1 : 1; if (cur > streak){ streak = cur; sEnd = k; } prev = d; }
+  // hour / weekday
+  const hours = Array(24).fill(0), wd = Array(7).fill(0);
+  const hf = new Intl.DateTimeFormat("en-US",{timeZone:TZ,hour:"numeric",hourCycle:"h23"}), wf = new Intl.DateTimeFormat("en-US",{timeZone:TZ,weekday:"short"});
+  const WD = ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
+  for (const t of T){ const d = new Date(t.at); hours[+hf.format(d)]++; wd[WD.indexOf(wf.format(d))]++; }
+  const night = hours.slice(0,5).reduce((a,b)=>a+b,0) + hours[22] + hours[23];
+  const peakH = hours.indexOf(Math.max(...hours));
+  const hl = h => h === 0 ? "12a" : h < 12 ? h + "a" : h === 12 ? "12p" : (h-12) + "p";
+  // per year
+  const yrs = {}; for (const t of T){ const y = dayKey(t.at).slice(0,4); yrs[y] = (yrs[y]||0) + 1; }
+  // rare
+  const rare = T.filter(t => t.r != null).sort((a,b) => a.r - b.r || (a.at < b.at ? 1 : -1)).slice(0, 12);
+  const ultra = T.filter(t => t.r != null && t.r < 5).length;
+  // near-plat
+  const near = G.filter(g => g.defined && g.defined[0] > 0 && g.earned[0] === 0).sort((a,b) => b.prog - a.prog).slice(0, 6);
+  const byGame = {}; for (const t of T) byGame[t.g] = (byGame[t.g]||0) + 1;
+  const mostTroph = Object.entries(byGame).sort((a,b) => b[1]-a[1])[0];
+  const completed100 = G.filter(g => g.prog === 100).length;
+  const first = T[0], last = T[T.length-1];
+  const oneAndDone = played.filter(g => g.h < 1).length;
+  const loyal = played.filter(g => g.first && g.last).map(g => ({g, span:(new Date(g.last)-new Date(g.first))/864e5})).sort((a,b)=>b.span-a.span)[0];
+
+  // heatmap: last 53 weeks ending today
+  const today = new Date(dayKey(new Date().toISOString()) + "T12:00:00Z");
+  const start = new Date(today); start.setUTCDate(start.getUTCDate() - 364 - ((today.getUTCDay()+6)%7));
+  const cell = 17, gapc = 4, weeks = Math.ceil(((today - start)/864e5 + 1) / 7);
+  const steps = ["var(--h0)","var(--h1)","var(--h2)","var(--h3)","var(--h4)"];
+  const lvl = n => n === 0 ? 0 : n <= 2 ? 1 : n <= 5 ? 2 : n <= 10 ? 3 : 4;
+  let hm = `<svg viewBox="0 0 ${40 + weeks*(cell+gapc)} ${30 + 7*(cell+gapc)}" style="width:100%;height:auto;display:block;min-width:960px" role="img" aria-label="Trophies earned per day, last 12 months">`;
+  ["Mon","","Wed","","Fri","",""].forEach((l, i) => l && (hm += `<text x="0" y="${30 + i*(cell+gapc) + 13}" fill="var(--muted)" font-size="12" font-family="Chakra">${l}</text>`));
+  let yearCount = 0, lastMonth = -1;
+  for (let d = new Date(start), i = 0; d <= today; d.setUTCDate(d.getUTCDate()+1), i++){
+    const k = d.toISOString().slice(0,10), n = byDay[k]?.length || 0, wk = Math.floor(i/7), row = i % 7;
+    yearCount += n;
+    if (row === 0 && d.getUTCMonth() !== lastMonth){ lastMonth = d.getUTCMonth(); hm += `<text x="${40 + wk*(cell+gapc)}" y="16" fill="var(--muted)" font-size="12" font-family="Chakra">${d.toLocaleDateString("en-US",{month:"short",timeZone:"UTC"})}</text>`; }
+    const games = n ? [...new Set(byDay[k].map(t => t.g))].slice(0,3).map(esc).join("<br>") : "";
+    hm += `<rect class="d" x="${40 + wk*(cell+gapc)}" y="${30 + row*(cell+gapc)}" width="${cell}" height="${cell}" fill="${steps[lvl(n)]}" data-tip="${esc(`<b>${d.toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric",year:"numeric",timeZone:"UTC"})}</b><div class='row'><span>Trophies</span><span>${n}</span></div>${games ? `<div style='color:var(--muted);margin-top:4px'>${games}</div>` : ""}`)}"/>`;
+  }
+  hm += `</svg>`;
+
+  // tracked playtime
+  const daily = D.daily.slice(-45);
+  const trackedTotal = D.daily.reduce((a,d)=>a+d.hours,0);
+
+  const avg = D.daily.length ? trackedTotal / D.daily.length : 0;
+  const DD = D.daily, todayD = DD.length ? DD[DD.length-1] : null;
+  const last7 = DD.slice(-7), h7 = last7.reduce((a,d)=>a+d.hours,0);
+  const prev7 = DD.slice(-14,-7), hPrev7 = prev7.reduce((a,d)=>a+d.hours,0);
+  const g7 = {}; for (const d of last7) for (const [n,h] of Object.entries(d.games)) g7[n] = (g7[n]||0) + h;
+  const top7 = Object.entries(g7).sort((a,b)=>b[1]-a[1])[0];
+  const verdict = h => h < 5 ? "Casual" : h < 15 ? "Side hustle" : h < 35 ? "Part-time job" : "Full-time job";
+  const monday = ds => { const d = new Date(ds + "T12:00:00Z"); d.setUTCDate(d.getUTCDate() - (d.getUTCDay()+6)%7); return d.toISOString().slice(0,10); };
+  const wk = {}; for (const d of DD){ const m = monday(d.date); (wk[m] ||= {h:0, n:0, games:{}, live:false}); wk[m].h += d.hours; wk[m].n++; wk[m].live ||= d.live;
+    for (const [n,h] of Object.entries(d.games)) wk[m].games[n] = (wk[m].games[n]||0) + h; }
+  const weeks7 = Object.keys(wk).sort().slice(-12).map(m => ({k: m.slice(5).replace("-","/"), v: wk[m].h, w: wk[m], m}));
+  const delta = hPrev7 ? (h7 - hPrev7) : null;
+  const app = $("#app");
+  app.innerHTML = `
+  <div class="hero">
+    ${bgArt ? `<div class="bgart" style="background-image:url('${img(bgArt, 1600)}')"></div>` : ""}
+    <div class="who">
+      <div class="avatar">${P.avatar ? `<img src="${img(P.avatar)}" alt="">` : ""}</div>
+      <div>
+        <div class="kicker">Playline · PlayStation Wrapped ${new Date().getFullYear()}</div>
+        <div class="psnid"><span class="private">${esc(P.id)}</span><span class="share-only">My PlayStation Life</span></div>
+        <div class="chips">
+          ${P.plus ? `<span class="chip plus">PS Plus</span>` : ""}
+          ${P.playing ? `<span class="chip live private">Now playing · ${esc(P.playing)}</span>` : ""}
+          ${GD ? `<span class="chip gotd" data-game="${esc(GD.name)}" title="The page is themed after this game">Game of the day · ${esc(GD.name)}</span>` : ""}
+          <span class="chip">${fmt(played.length)} PS4/PS5 games</span>
+          <span class="chip">Playing since ${niceDate(first?.at, {month:"long",year:"numeric"})}</span>
+        </div>
+        <button class="btn wrapbtn" data-wrapped="${new Date().getFullYear()}">▶ ${new Date().getFullYear()} Wrapped</button>${D.todo?.length ? `<button class="btn ezbtn" data-easy="">★ Easy trophies</button>` : ""}${D.plats?.length ? `<button class="btn plbtn" data-plat="">🏆 Plat chase</button>` : ""}
+      </div>
+      <div class="level">
+        <div class="ring">
+          <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" stroke="#ffffff1a" stroke-width="10" fill="none"/>
+          <circle cx="60" cy="60" r="52" stroke="url(#lg)" stroke-width="10" fill="none" stroke-linecap="round" stroke-dasharray="${2*Math.PI*52}" stroke-dashoffset="${2*Math.PI*52*(1-P.progress/100)}"/>
+          <defs><linearGradient id="lg"><stop offset="0" style="stop-color:var(--cyan)"/><stop offset="1" style="stop-color:var(--cyan)"/></linearGradient></defs></svg>
+          <div class="lv"><div><b>${P.level}</b><small>LEVEL</small></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  ${DD.length ? `<section class="ptop">
+    <div class="pstats">
+      <div class="big${todayD ? " clickable" : ""}"${todayD ? ` data-day="${todayD.date}" tabindex="0" role="button" aria-label="Open breakdown for ${todayD.date}"` : ""}><div class="num c-cyan">${todayD ? todayD.hours.toFixed(1) : "0"}h</div><div class="lbl">${todayD?.live ? "today so far" : "last tracked day"}</div><div class="note ellip">${todayD && Object.keys(todayD.games).length ? esc(Object.keys(todayD.games).slice(0,2).join(", ")) : "nothing yet"}</div>${todayD ? `<div class="hint">Breakdown ›</div>` : ""}</div>
+      <div class="big"><div class="num c-pink">${h7.toFixed(1)}h</div><div class="lbl">last 7 days</div><div class="verdict">${verdict(h7)}</div></div>
+      <div class="big"><div class="num c-violet">${(h7/Math.max(1,last7.length)).toFixed(1)}h</div><div class="lbl">per day this week</div><div class="note">${delta == null ? `avg ${avg.toFixed(1)} h/day overall` : `${delta >= 0 ? "▲" : "▼"} ${Math.abs(delta).toFixed(1)}h vs the 7 days before`}</div></div>
+      <div class="big${top7 ? " clickable" : ""}"${top7 ? ` data-game="${esc(top7[0])}"` : ""}><div class="num c-gold">${top7 ? top7[1].toFixed(1) : 0}h</div><div class="lbl ellip">${top7 ? "in " + esc(top7[0]) : "no games"}</div><div class="note">top game this week</div></div>
+    </div>
+    <div class="grid two">
+      <div class="panel"><div class="kicker" style="margin-bottom:6px">Daily · last ${daily.length} days</div>
+        ${barChart({data: daily.map(d => ({k: d.date.slice(5).replace("-","/"), v: d.hours, d})), w: 820, h: 210, every: Math.ceil(daily.length/7), label: "Hours played per day",
+          highlight: d => d.d.live, attrs: x => ` data-day="${x.d.date}"`,
+          tipFn: x => `<b>${niceDate(x.d.date + "T12:00:00Z", {weekday:"short",month:"short",day:"numeric"})}${x.d.live ? " (today so far)" : ""}</b><div class='row'><span>Total</span><span>${x.v.toFixed(1)} h</span></div>` +
+            Object.entries(x.d.games).slice(0,5).map(([n,h]) => `<div class='row'><span>${esc(n)}</span><span>${h.toFixed(1)}</span></div>`).join("")})}</div>
+      <div class="panel"><div class="kicker" style="margin-bottom:6px">Weekly · Mon–Sun</div>
+        ${barChart({data: weeks7, w: 820, h: 210, color: "var(--violet)", label: "Hours played per week",
+          highlight: d => d.w.live, attrs: x => ` data-week="${x.m}"`,
+          tipFn: x => `<b>Week of ${niceDate(x.m + "T12:00:00Z", {month:"short",day:"numeric"})}${x.w.live ? " (in progress)" : ""}</b><div class='row'><span>Total</span><span>${x.v.toFixed(1)} h</span></div><div class='row'><span>Verdict</span><span>${verdict(x.v)}</span></div>` +
+            Object.entries(x.w.games).sort((a,b)=>b[1]-a[1]).slice(0,5).map(([n,h]) => `<div class='row'><span>${esc(n)}</span><span>${h.toFixed(1)}</span></div>`).join("")})}</div>
+    </div>
+    <p class="sub" style="margin:10px 0 0">Tracked since ${niceDate(DD[0].date + "T12:00:00Z")} · average ${avg.toFixed(1)} h/day. Hover bars for the games; click a day or a week for its breakdown.</p>
+  </section>` : ""}
+
+  ${squadHTML(D, verdict)}
+
+  <section class="topsec">
+    <h2><span>All-time</span></h2><p class="sub">PS4/PS5 lifetime totals from PSN.</p>
+    <div class="bigstats">
+      <div class="big"><div class="num c-cyan">${fmt(totalH)}</div><div class="lbl">hours played</div><div class="note">${(totalH/24).toFixed(0)} days of your life</div></div>
+      <div class="big"><div class="num c-pink">${fmt(totalT)}</div><div class="lbl">trophies earned</div><div class="note">${fmt(P.points)} trophy points</div></div>
+      <div class="big"><div class="num c-violet">${fmt(G.length)}</div><div class="lbl">games with trophies or playtime</div><div class="note">${completed100} at 100%</div></div>
+      <div class="big"><div class="num c-gold">${top ? fmt(top.h) : 0}h</div><div class="lbl ellip">in ${esc(top?.n)}</div><div class="note">your #1 game · ${(top.h/totalH*100).toFixed(0)}% of all play</div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span>Trophy cabinet</span></h2><p class="sub">Every trophy across PS3, Vita, PS4 and PS5.</p>
+    <div class="grid cabinet">
+      ${["p","g","s","b"].map((k,i) => `<div class="panel tier">${cupSVG(TIERS[k][1])}<div class="num" style="color:${TIERS[k][1]}">${fmt(P.counts[i])}</div><div class="lbl">${TIERS[k][0]}</div></div>`).join("")}
+    </div>
+    <div class="ghost">
+      <div class="panel">
+        ${P.counts[0] === 0 ? `<h3>The Platinum Ghost</h3>
+          <p>${fmt(totalT)} trophies, trophy level ${P.level}, ${fmt(G.length)} games and <b>zero platinums</b>. You beat ${fmt(ultra)} ultra-rare trophies that under 5% of players have, then went on to the next game. You play everything and grind nothing.</p>`
+        : `<h3>${P.counts[0]} Platinum${P.counts[0] > 1 ? "s" : ""}</h3><p>${fmt(totalT)} trophies, trophy level ${P.level}, ${fmt(ultra)} ultra-rare trophies.</p>`}
+        <div class="grid" style="grid-template-columns:repeat(3,1fr);margin-top:18px;gap:12px">
+          <div><div class="num" style="font-size:28px;font-weight:900;color:var(--pink)">${fmt(ultra)}</div><div style="color:var(--ink2);font-size:15px">ultra-rare (&lt;5%)</div></div>
+          <div><div class="num" style="font-size:28px;font-weight:900;color:var(--cyan)">${completed100}</div><div style="color:var(--ink2);font-size:15px">games at 100%</div></div>
+          <div><div class="num" style="font-size:28px;font-weight:900;color:var(--violet)">${(totalT / Math.max(1,totalH)).toFixed(1)}</div><div style="color:var(--ink2);font-size:15px">trophies per hour</div></div>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="kicker" style="margin-bottom:12px">Closest to a platinum</div>
+        <div class="near">${near.map(g => `<div class="nearrow" data-game="${esc(g.n)}"><img loading="lazy" src="${img(g.icon)}" alt=""><div><div class="ellip" style="font-weight:600">${esc(g.n)}</div><div class="bar"><i style="width:${g.prog}%"></i></div></div><div class="pct">${g.prog}%</div></div>`).join("")}</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span>Hall of fame</span></h2><p class="sub">Your most-played games of all time (PS4/PS5 — Sony doesn't keep hours for older consoles).</p>
+    <div class="grid fame">${played.slice(0, 12).map((g, i) => cardHTML(g, i+1)).join("")}</div>
+  </section>
+
+  <section>
+    <h2><span>Rarest trophies</span></h2><p class="sub">The trophies the fewest players have.</p>
+    <div class="grid rare">${rare.map(t => { const [rl, rc] = rarity(t.r); return `<div class="rt" data-game="${esc(t.g)}"${tAttr(t)} data-tip="${esc(`<b>${esc(t.n)}</b><div style='color:var(--ink2);margin:4px 0'>${esc(t.d)}</div><div class='row'><span>Earned</span><span>${niceDate(t.at)}</span></div>`)}">
+      <img loading="lazy" src="${img(t.i)}" alt=""><div style="min-width:0"><div class="n ellip">${esc(t.n)}</div><div class="g ellip">${esc(t.g)}</div>
+      <div class="r"><span class="dot" style="background:${TIERS[t.t][1]}" title="${TIERS[t.t][0]}"></span>${t.r.toFixed(1)}%<span class="rarity ${rc}">${rl}</span></div></div></div>`; }).join("")}</div>
+  </section>
+
+  <section>
+    <h2><span>Trophy heatmap</span></h2><p class="sub">${fmt(yearCount)} trophies in the last 12 months. Hover a day to see what you were playing.</p>
+    <div class="panel"><div class="heat">${hm}</div>
+      <div class="legend">Less ${steps.map(c => `<i style="background:${c}"></i>`).join("")} More</div></div>
+  </section>
+
+  <section>
+    <h2><span>When you play</span></h2><p class="sub">Based on when your ${fmt(T.length)} trophies popped (Mountain time).</p>
+    <div class="grid two">
+      <div class="panel"><div class="kicker" style="margin-bottom:6px">By hour · peak ${hl(peakH)}</div>
+        ${barChart({data: hours.map((v,i) => ({k: hl(i), v})), every: 3, label: "Trophies by hour of day", highlight: d => d.k === hl(peakH),
+          tipFn: d => `<b>${d.k}</b><div class='row'><span>Trophies</span><span>${fmt(d.v)}</span></div>`})}</div>
+      <div class="panel"><div class="kicker" style="margin-bottom:6px">By weekday</div>
+        ${barChart({data: wd.map((v,i) => ({k: WD[i], v})), color: "var(--violet)", label: "Trophies by weekday", highlight: d => d.v === Math.max(...wd),
+          tipFn: d => `<b>${d.k}</b><div class='row'><span>Trophies</span><span>${fmt(d.v)}</span></div>`})}</div>
+    </div>
+    <div class="panel" style="margin-top:18px"><div class="kicker" style="margin-bottom:6px">Trophies per year</div>
+      ${barChart({data: Object.keys(yrs).sort().map(y => ({k: y, v: yrs[y]})), w: 1640, h: 210, color: "var(--pink)", label: "Trophies per year", highlight: d => d.v === Math.max(...Object.values(yrs)),
+        tipFn: d => `<b>${d.k}</b><div class='row'><span>Trophies</span><span>${fmt(d.v)}</span></div>`})}</div>
+  </section>
+
+
+  <section>
+    <h2><span>Records & fun facts</span></h2><p class="sub">&nbsp;</p>
+    <div class="grid facts">
+      <div class="panel fact"><div class="k">Biggest trophy day</div><div class="v c-pink">${byDay[best]?.length || 0}</div><div class="d">${niceDate(best + "T12:00:00Z")} in ${esc([...new Set((byDay[best]||[]).map(t=>t.g))].slice(0,2).join(", "))}</div></div>
+      <div class="panel fact"><div class="k">Longest trophy streak</div><div class="v c-cyan">${streak} days</div><div class="d">in a row, ending ${niceDate(sEnd + "T12:00:00Z")}</div></div>
+      <div class="panel fact"><div class="k">Night owl</div><div class="v c-violet">${(night / Math.max(1,T.length) * 100).toFixed(0)}%</div><div class="d">of trophies came between 10pm and 5am</div></div>
+      <div class="panel fact"><div class="k">Most trophies in one game</div><div class="v c-gold">${mostTroph ? mostTroph[1] : 0}</div><div class="d">${esc(mostTroph?.[0])}</div></div>
+      <div class="panel fact"><div class="k">First trophy ever</div><div class="v" style="font-size:22px">${esc(first?.n)}</div><div class="d">${esc(first?.g)} · ${niceDate(first?.at)}</div></div>
+      <div class="panel fact"><div class="k">Latest trophy</div><div class="v" style="font-size:22px">${esc(last?.n)}</div><div class="d">${esc(last?.g)} · ${niceDate(last?.at)}</div></div>
+      <div class="panel fact"><div class="k">Longest relationship</div><div class="v c-cyan">${loyal ? (loyal.span/365).toFixed(1) + " yrs" : "—"}</div><div class="d">${esc(loyal?.g.n)}, from first to last play</div></div>
+      <div class="panel fact"><div class="k">Tried it, moved on</div><div class="v c-pink">${oneAndDone}</div><div class="d">games played for less than an hour</div></div>
+    </div>
+  </section>
+
+  <section class="private">
+    <h2><span>Full library</span></h2><p class="sub">All ${fmt(G.length)} games. Search, sort, hover for details.</p>
+    <div class="libbar"><input id="q" placeholder="Search your games…">
+      <div class="seg" id="sort"><button data-s="h" class="on">Hours</button><button data-s="prog">Trophy %</button><button data-s="last">Recent</button><button data-s="n">A–Z</button></div></div>
+    <div class="grid lib" id="lib"></div>
+    <button class="btn more" id="more">Show more</button>
+  </section>
+
+  <footer>Built ${new Date(D.built).toLocaleString("en-US",{timeZone:TZ})} from PSN${D.public ? "" : " · Playline"}</footer>`;
+
+  // library
+  let sortKey = "h", shown = 60;
+  const lib = () => {
+    const q = $("#q").value.trim().toLowerCase();
+    let list = G.filter(g => !q || g.n.toLowerCase().includes(q));
+    const cmp = {h:(a,b)=>(b.h??-1)-(a.h??-1), prog:(a,b)=>(b.prog??-1)-(a.prog??-1), last:(a,b)=>(b.last||"").localeCompare(a.last||""), n:(a,b)=>a.n.localeCompare(b.n)}[sortKey];
+    list = list.sort(cmp);
+    $("#lib").innerHTML = list.slice(0, shown).map(g => cardHTML(g)).join("");
+    $("#more").style.display = list.length > shown ? "" : "none";
+    bindTips($("#lib"));
+  };
+  $("#q").oninput = () => { shown = 60; lib(); };
+  $("#sort").onclick = e => { const b = e.target.closest("button"); if (!b) return; sortKey = b.dataset.s; $("#sort").querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b)); lib(); };
+  $("#more").onclick = () => { shown += 60; lib(); };
+  lib();
+  bindTips(app);
+}
+
+
+// ---------- day view (#day=YYYY-MM-DD) ----------
+const SLICE = ["#b5d16b","#e0a85a","#7fc8d8","#ffcc4d","#e07a3d","#c792ea","#9fb878","#f07178"];
+function arcPath(cx, cy, R, r, a0, a1){
+  const P = (rad, a) => [cx + rad*Math.cos(a), cy + rad*Math.sin(a)];
+  if (a1 - a0 >= Math.PI*2 - 1e-6){   // single game: full ring
+    const [x0,y0] = P(R,-Math.PI/2), [x1,y1] = P(R,Math.PI/2), [i0,j0] = P(r,-Math.PI/2), [i1,j1] = P(r,Math.PI/2);
+    return `M${x0} ${y0}A${R} ${R} 0 1 1 ${x1} ${y1}A${R} ${R} 0 1 1 ${x0} ${y0}ZM${i0} ${j0}A${r} ${r} 0 1 0 ${i1} ${j1}A${r} ${r} 0 1 0 ${i0} ${j0}Z`;
+  }
+  const lg = a1 - a0 > Math.PI ? 1 : 0, [ox0,oy0] = P(R,a0), [ox1,oy1] = P(R,a1), [ix1,iy1] = P(r,a1), [ix0,iy0] = P(r,a0);
+  return `M${ox0} ${oy0}A${R} ${R} 0 ${lg} 1 ${ox1} ${oy1}L${ix1} ${iy1}A${r} ${r} 0 ${lg} 0 ${ix0} ${iy0}Z`;
+}
+function sliceBox(cx, cy, R, r, a0, a1){
+  const pts = [[a0,R],[a1,R],[a0,r],[a1,r]];
+  for (let k = Math.ceil(a0/(Math.PI/2)); k*Math.PI/2 <= a1; k++) pts.push([k*Math.PI/2, R]);
+  const xs = pts.map(([a,d]) => cx + d*Math.cos(a)), ys = pts.map(([a,d]) => cy + d*Math.sin(a));
+  const x = Math.min(...xs), y = Math.min(...ys);
+  return {x, y, w: Math.max(...xs) - x, h: Math.max(...ys) - y};
+}
+function pieSVG(rows, total){
+  const S = 460, cx = S/2, cy = S/2, R = 218, r = 96;
+  let a = -Math.PI/2, defs = "", body = "", rims = "", labs = "";
+  rows.forEach((g, i) => {
+    const a1 = a + (g.h/total) * Math.PI*2, b = sliceBox(cx, cy, R, r, a, a1), art = g.g?.bg || g.g?.cover;
+    defs += `<pattern id="pp${i}" patternUnits="userSpaceOnUse" x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}">` +
+      (art ? `<rect width="${b.w}" height="${b.h}" fill="${g.c}"/><image href="${img(art, 800)}" width="${b.w}" height="${b.h}" preserveAspectRatio="xMidYMid slice"/>` : `<rect width="${b.w}" height="${b.h}" fill="${g.c}"/>`) + `</pattern>`;
+    const d = arcPath(cx, cy, R, r, a, a1);
+    body += `<path class="sl" d="${d}" fill="url(#pp${i})" fill-rule="evenodd" data-game="${esc(g.n)}" data-tip="${esc(`<b>${esc(g.n)}</b><div class='row'><span>Played</span><span>${g.h.toFixed(1)} h</span></div><div class='row'><span>Share of day</span><span>${(g.h/total*100).toFixed(0)}%</span></div>`)}"/>`;
+    rims += `<path class="rim" d="${arcPath(cx, cy, R + 7, R + 3, a, a1)}" style="fill:${g.c};stroke:none"/>`;
+    if (g.h/total >= .07){ const m = (a + a1)/2, lr = (R + r)/2;
+      labs += `<text class="lab" x="${cx + lr*Math.cos(m)}" y="${cy + lr*Math.sin(m) + 6}" text-anchor="middle">${g.h.toFixed(1)}h</text>`; }
+    if (rows.length > 1) rims += `<line x1="${cx + r*Math.cos(a)}" y1="${cy + r*Math.sin(a)}" x2="${cx + (R+7)*Math.cos(a)}" y2="${cy + (R+7)*Math.sin(a)}" stroke="${g.c}" stroke-width="3" pointer-events="none"/>`;
+    a = a1;
+  });
+  return `<svg class="pie" viewBox="-12 -12 ${S+24} ${S+24}" role="img" aria-label="Share of the day by game"><defs>${defs}</defs>${body}${rims}${labs}
+    <g class="ctr" text-anchor="middle"><text x="${cx}" y="${cy + 8}"><tspan style="font:900 46px Orbitron;fill:var(--ink)">${total.toFixed(1)}</tspan><tspan style="font:700 22px Orbitron;fill:var(--muted)">h</tspan></text>
+    <text x="${cx}" y="${cy + 36}" style="font:700 12px Orbitron;letter-spacing:.2em;fill:var(--cyan)">${rows.length} GAME${rows.length === 1 ? "" : "S"}</text></g></svg>`;
+}
+const mondayOf = ds => { const d = new Date(ds + "T12:00:00Z"); d.setUTCDate(d.getUTCDate() - (d.getUTCDay()+6)%7); return d.toISOString().slice(0,10); };
+const addDays = (ds, n) => { const d = new Date(ds + "T12:00:00Z"); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0,10); };
+const ordn = n => { const x = ["th","st","nd","rd"], v = n % 100; return n + (x[(v-20)%10] || x[v] || x[0]); };
+const verdictOf = h => h < 5 ? "Casual" : h < 15 ? "Side hustle" : h < 35 ? "Part-time job" : "Full-time job";
+const tTip = t => esc(`<b>${esc(t.n)}</b><div style='color:var(--muted)'>${esc(t.g)}</div><div style='color:var(--ink2);margin:4px 0'>${esc(t.d)}</div><div class='row'><span>${TIERS[t.t][0]}</span><span>${t.r != null ? t.r.toFixed(1) + "% of players" : ""}</span></div><div class='row'><span>Earned</span><span>${niceDate(t.at, {month:"short",day:"numeric",year:"numeric",hour:"numeric",minute:"2-digit"})}</span></div>`);
+const tierLine = tro => { const tc = {p:0,g:0,s:0,b:0}; for (const t of tro) tc[t.t]++; return tro.length ? ["p","g","s","b"].filter(k => tc[k]).map(k => `${tc[k]} ${TIERS[k][0].toLowerCase()}`).join(" · ") : "none"; };
+const navBtns = (prev, next, extra = "") => `<div class="dvnav">${extra}${prev !== undefined ? `<button class="btn" id="dvp" ${prev ? "" : "disabled"} title="Previous (←)">‹ Prev</button><button class="btn" id="dvn" ${next ? "" : "disabled"} title="Next (→)">Next ›</button>` : ""}<button class="btn" id="dvx" title="Close (Esc)">✕ Close</button></div>`;
+
+function showView(html, {prev, next, bg} = {}){
+  const el = $("#dayv");
+  el.innerHTML = (bg ? `<div class="gvbg" style="background-image:url('${img(bg, 1600)}')"></div>` : "") + html;
+  el.classList.add("open"); document.body.classList.add("dv"); hideTip(); el.scrollTop = 0;
+  $("#dvx").onclick = closeDay;
+  if (prev) $("#dvp").onclick = () => location.replace(prev);
+  if (next) $("#dvn").onclick = () => location.replace(next);
+  bindTips(el);
+}
+
+// shared donut + rows layout (day and week)
+function breakdownHTML({games, total, tro, stats, strip = ""}){
+  const GM = Object.fromEntries(DATA.games.map(g => [g.n, g]));
+  const rows = Object.entries(games).filter(([,h]) => h > 0).sort((a,b) => b[1]-a[1]).map(([n,h], i) => ({n, h, g: GM[n], c: SLICE[i % SLICE.length]}));
+  const tByG = {}; for (const t of tro) (tByG[t.g] ||= []).push(t);
+  if (typeof strip === "function") strip = strip(rows);
+  const n = rows.length, MAXT = 16, rowMax = strip ? 104 : 124;
+  if (!n) return `${strip ? `<div class="dvright" style="flex:none">${strip}</div>` : ""}<div class="panel" style="text-align:center;padding:40px;margin:auto"><div class="kicker">Nothing played</div><p class="sub" style="margin:8px 0 0">No PS4/PS5 playtime tracked here.</p></div>`;
+  return `<div class="dvmain">
+    <div class="dvpie">${pieSVG(rows, total)}</div>
+    <div class="dvright">
+      <div class="dvstats">${stats(rows)}</div>
+      ${strip}
+      <div class="dvlist" style="grid-template-rows:repeat(${n},minmax(0,1fr));height:min(100%,${n*rowMax + (n-1)*8}px)">${rows.map(r => { const g = r.g || {}, art = g.cover || g.bg || g.icon, tg = tByG[r.n] || [], pct = r.h/total*100;
+        return `<div class="dgr" style="--c:${r.c}" data-game="${esc(r.n)}" title="Open ${esc(r.n)}"><div class="th">${art ? `<img src="${img(art, 240)}" alt="">` : `<div class="noart"></div>`}</div>
+          <div class="in"><div class="l1"><div class="t">${esc(r.n)}</div><div class="hh">${r.h.toFixed(1)}h<small>${pct.toFixed(0)}%</small></div></div>
+            <div class="meta"><b>${g.h != null ? fmt(g.h) + " h" : "—"}</b> all-time · <b>${tg.length}</b> troph${tg.length === 1 ? "y" : "ies"}${g.prog != null ? ` · <b>${g.prog}%</b> complete` : ""}${g.first ? ` · since ${niceDate(g.first, {month:"short", year:"numeric"})}` : ""}</div>
+            <div class="sb"><i style="width:${pct}%"></i></div></div></div>`; }).join("")}</div>
+      ${tro.length ? `<div class="dvtro"><span class="k">Trophies</span>${tro.slice(0, MAXT).map(t => `<div class="ti" style="--tc:${TIERS[t.t][1]}"${tAttr(t)} data-tip="${tTip(t)}"><img src="${img(t.i)}" alt=""></div>`).join("")}${tro.length > MAXT ? `<span class="more">+${tro.length - MAXT}</span>` : ""}</div>` : ""}
+    </div></div>`;
+}
+
+// play sessions for a tracker day (days run 10:00 UTC to 10:00 UTC, same as the hours)
+function timelineStrip(date){
+  if (!DATA.sessions) return "";   // server withholds until a week of log exists (and always on the public copy)
+  const w0 = Date.parse(date + "T10:00:00Z") / 1000, w1 = w0 + 86400;
+  const ss = DATA.sessions.filter(x => x.e > w0 && x.s < w1);
+  const tf = t => new Date(t*1000).toLocaleTimeString("en-US",{timeZone:TZ,hour:"numeric",minute:"2-digit"});
+  const hf = t => new Date(t*1000).toLocaleTimeString("en-US",{timeZone:TZ,hour:"numeric"}).replace(" AM","a").replace(" PM","p");
+  const pos = t => ((Math.min(Math.max(t, w0), w1) - w0) / 86400 * 100);
+  const dur = s => { const m = Math.round(s/60); return m < 60 ? m + " min" : (m/60).toFixed(1) + " h"; };
+  return rows => {
+    const col = Object.fromEntries(rows.map(r => [r.n, r.c]));
+    const now = Date.now()/1000;
+    return `<div class="tline"><div class="kicker">When you played${ss.length ? ` · ${ss.length} session${ss.length === 1 ? "" : "s"}` : " · no sessions over 10 min logged"}</div>
+      <div class="track">${ss.map(x => `<div class="blk" style="left:${pos(x.s)}%;width:${pos(x.e) - pos(x.s)}%;--c:${col[x.g] || "#8a8f78"}" data-game="${esc(x.g)}" data-tip="${esc(`<b>${esc(x.g)}</b><div class='row'><span>${tf(x.s)} – ${tf(x.e)}</span><span>${dur(x.e - x.s)}</span></div>`)}"></div>`).join("")}
+        ${now > w0 && now < w1 ? `<div class="now" style="left:${pos(now)}%" title="now"></div>` : ""}</div>
+      <div class="ticks">${[0,4,8,12,16,20].map(h => `<span style="left:${h/24*100}%">${hf(w0 + h*3600)}</span>`).join("")}</div></div>`;
+  };
+}
+
+function openDay(date){
+  const DD = DATA.daily, idx = DD.findIndex(d => d.date === date);
+  if (idx < 0) return closeDay();
+  const day = DD[idx], total = day.hours || Object.values(day.games).reduce((a,b)=>a+b,0);
+  const tro = DATA.trophies.filter(t => t.at && dayKey(t.at) === date).sort((a,b) => a.at < b.at ? 1 : -1);
+  const avg = DD.reduce((a,d)=>a+d.hours,0) / DD.length, rank = DD.filter(d => d.hours > day.hours).length + 1;
+  const prev = DD[idx-1]?.date, next = DD[idx+1]?.date, wk = mondayOf(date);
+  showView(`<div class="dvw">
+    <div class="dvhead"><h1><small>${day.live ? "Today so far" : "Day breakdown"}</small>${esc(niceDate(date + "T12:00:00Z", {weekday:"long", month:"long", day:"numeric", year:"numeric"}))}</h1>
+      ${navBtns(prev || null, next || null, `<button class="btn" data-week="${wk}" title="This whole week">Week of ${niceDate(wk + "T12:00:00Z", {month:"short", day:"numeric"})}</button>`)}</div>
+    ${breakdownHTML({games: day.games, total, tro, strip: timelineStrip(date), stats: rows => `
+      <div class="big"><div class="num c-cyan">${total.toFixed(1)}h</div><div class="lbl">played${day.live ? " so far" : ""}</div><div class="note">${ordn(rank)} biggest of ${DD.length} days</div></div>
+      <div class="big"><div class="num c-pink">${total >= avg ? "+" : "−"}${Math.abs(total - avg).toFixed(1)}h</div><div class="lbl">vs average</div><div class="note">avg ${avg.toFixed(1)} h/day</div></div>
+      <div class="big"><div class="num c-violet">${rows.length}</div><div class="lbl">game${rows.length === 1 ? "" : "s"}</div><div class="note ellip">${(rows[0].h/total*100).toFixed(0)}% ${esc(rows[0].n)}</div></div>
+      <div class="big"><div class="num c-gold">${tro.length}</div><div class="lbl">trophies</div><div class="note ellip">${tierLine(tro)}</div></div>`})}
+    <p class="dvfoot">From the nightly PSN snapshots; Sony sometimes credits a session a day late. Click a game for its page · ← → change day · Esc closes.</p>
+  </div>`, {prev: prev && "#day=" + prev, next: next && "#day=" + next});
+}
+
+function weekData(m){
+  const days = DATA.daily.filter(d => mondayOf(d.date) === m), games = {};
+  for (const d of days) for (const [n,h] of Object.entries(d.games)) games[n] = (games[n]||0) + h;
+  return {days, games, total: days.reduce((a,d)=>a+d.hours,0), live: days.some(d => d.live)};
+}
+function openWeek(m){
+  m = mondayOf(m);
+  const W = weekData(m);
+  if (!W.days.length) return closeDay();
+  const weeks = [...new Set(DATA.daily.map(d => mondayOf(d.date)))].sort(), wi = weeks.indexOf(m);
+  const prevW = weeks[wi-1], nextW = weeks[wi+1], P = prevW ? weekData(prevW) : null;
+  const sun = addDays(m, 6);
+  const tro = DATA.trophies.filter(t => t.at && dayKey(t.at) >= m && dayKey(t.at) <= sun).sort((a,b) => a.at < b.at ? 1 : -1);
+  const byDate = Object.fromEntries(W.days.map(d => [d.date, d]));
+  const mx = Math.max(...W.days.map(d => d.hours), .1), best = W.days.reduce((a,d) => d.hours > (a?.hours ?? -1) ? d : a, null);
+  const strip = `<div class="wstrip">${[0,1,2,3,4,5,6].map(i => { const ds = addDays(m, i), d = byDate[ds];
+    return `<div class="wd${d ? "" : " off"}${d && d === best && d.hours > 0 ? " best" : ""}"${d ? ` data-day="${ds}" data-tip="${esc(`<b>${niceDate(ds + "T12:00:00Z", {weekday:"long",month:"short",day:"numeric"})}</b><div class='row'><span>Total</span><span>${d.hours.toFixed(1)} h</span></div>` + Object.entries(d.games).sort((a,b)=>b[1]-a[1]).slice(0,4).map(([n,h]) => `<div class='row'><span>${esc(n)}</span><span>${h.toFixed(1)}</span></div>`).join(""))}"` : ""}>
+      <div class="wl">${niceDate(ds + "T12:00:00Z", {weekday:"short"})}<b>${d ? d.hours.toFixed(1) + "h" : "—"}</b></div>
+      <div class="wb"><i style="height:${d ? Math.max(d.hours ? 4 : 0, d.hours/mx*100) : 0}%"></i></div></div>`; }).join("")}</div>`;
+  const delta = P ? W.total - P.total : null;
+  showView(`<div class="dvw">
+    <div class="dvhead"><h1><small>${W.live ? "This week so far" : "Week breakdown"}</small>${esc(niceDate(m + "T12:00:00Z", {month:"short", day:"numeric"}))} – ${esc(niceDate(sun + "T12:00:00Z", {month:"short", day:"numeric", year:"numeric"}))}</h1>
+      ${navBtns(prevW || null, nextW || null)}</div>
+    ${breakdownHTML({games: W.games, total: W.total, tro, strip, stats: rows => `
+      <div class="big"><div class="num c-cyan">${W.total.toFixed(1)}h</div><div class="lbl">played${W.live ? " so far" : ""}</div><div class="verdict" style="margin-top:4px;font-size:13px">${verdictOf(W.total)}</div></div>
+      <div class="big"><div class="num c-pink">${delta == null ? "—" : (delta >= 0 ? "+" : "−") + Math.abs(delta).toFixed(1) + "h"}</div><div class="lbl">vs week before</div><div class="note">${P ? P.total.toFixed(1) + " h that week" + (P.days.length < 7 ? " (partly tracked)" : "") : "first tracked week"}</div></div>
+      <div class="big"><div class="num c-violet">${rows.length}</div><div class="lbl">game${rows.length === 1 ? "" : "s"}</div><div class="note ellip">${(rows[0].h/W.total*100).toFixed(0)}% ${esc(rows[0].n)}</div></div>
+      <div class="big"><div class="num c-gold">${tro.length}</div><div class="lbl">trophies</div><div class="note ellip">${tierLine(tro)}</div></div>`})}
+    <p class="dvfoot">Mon–Sun, Mountain time${W.days.length < 7 && !W.live ? ` · only ${W.days.length} of 7 days tracked` : ""}. Click a day or a game to drill in · ← → change week · Esc closes.</p>
+  </div>`, {prev: prevW && "#week=" + prevW, next: nextW && "#week=" + nextW});
+}
+
+function openGame(name){
+  const G = DATA.games, g = G.find(x => x.n === name);
+  if (!g) return closeDay();
+  const played = G.filter(x => x.h != null), allH = played.reduce((a,x)=>a+x.h,0);
+  const rank = g.h != null ? played.filter(x => x.h > g.h).length + 1 : null;
+  const tro = DATA.trophies.filter(t => t.g === name && t.at).sort((a,b) => a.at < b.at ? 1 : -1);
+  const earned = g.earned ? g.earned.reduce((a,b)=>a+b,0) : tro.length, defined = g.defined ? g.defined.reduce((a,b)=>a+b,0) : null;
+  const rarest = tro.filter(t => t.r != null).sort((a,b) => a.r - b.r)[0];
+  const DD = DATA.daily, daily = DD.map(d => ({k: d.date.slice(5).replace("-","/"), v: d.games[name] || 0, d}));
+  const tracked = daily.reduce((a,x)=>a+x.v,0), daysOn = daily.filter(x => x.v > 0).length;
+  const span = g.first && g.last ? (new Date(g.last) - new Date(g.first))/864e5 : null;
+  const spanTxt = span == null ? "" : span < 2 ? "" : span < 60 ? `${Math.round(span)} days` : span < 730 ? `${(span/30.4).toFixed(0)} months` : `${(span/365).toFixed(1)} years`;
+  const art = g.cover || g.bg || g.icon;
+  const tiers = ["p","g","s","b"].map((k,i) => `<span><i class="dot" style="background:${TIERS[k][1]}"></i>${g.earned ? g.earned[i] : tro.filter(t=>t.t===k).length}${g.defined ? `<small style="color:var(--muted);font-weight:600">/${g.defined[i]}</small>` : ""}</span>`).join("");
+  showView(`<div class="dvw">
+    <div class="dvhead"><h1><small>${esc(g.plat || "Game")}${rank ? ` · #${rank} most played` : ""}</small>${esc(g.n)}</h1>${navBtns(undefined, undefined, (() => { const k = easyList().filter(t => t.g === name && t.r >= 30).length; const pp = (DATA.plats || []).filter(p => p.g === name), pb = pp.length ? `<button class="btn" data-plat="${esc(name)}" title="Platinum progress, guides and videos">🏆 ${Math.min(...pp.map(p => p.left.length))} to plat</button>` : ""; return pb + (k ? `<button class="btn" data-easy="${esc(name)}" title="Unearned trophies 30%+ of players have">★ ${k} easy troph${k === 1 ? "y" : "ies"} left</button>` : ""); })())}</div>
+    <div class="gvmain">
+      <div class="gvart">${art ? `<img src="${img(art, 900)}" alt="">` : `<div class="noart">${esc(g.n)}</div>`}</div>
+      <div class="gvright">
+        <div class="dvstats">
+          <div class="big"><div class="num c-cyan">${g.h != null ? fmt(g.h) + "h" : "—"}</div><div class="lbl">all-time</div><div class="note">${g.h != null && allH ? (g.h/allH*100).toFixed(1) + "% of all your play" : "Sony has no hours for this one"}</div></div>
+          <div class="big"><div class="num c-pink">${g.pc || "—"}</div><div class="lbl">sessions</div><div class="note">${g.pc && g.h != null ? "avg " + (g.h*60/g.pc < 90 ? Math.round(g.h*60/g.pc) + " min" : (g.h/g.pc).toFixed(1) + " h") + " each" : "&nbsp;"}</div></div>
+          <div class="big"><div class="num c-violet">${g.prog != null ? g.prog + "%" : "—"}</div><div class="lbl">trophy progress</div><div class="note">${defined != null ? `${earned} of ${defined} trophies` : `${earned} trophies`}</div></div>
+          <div class="big"><div class="num c-gold" style="font-size:clamp(18px,1.6vw,24px);line-height:1.5">${g.first ? niceDate(g.first, {month:"short", year:"numeric"}) : "—"}</div><div class="lbl">first played</div><div class="note ellip">${g.last ? "last " + niceDate(g.last, {month:"short", day:"numeric", year:"numeric"}) : ""}${spanTxt ? " · " + spanTxt : ""}</div></div>
+        </div>
+        <div class="gvpanel"><div class="kicker">${tracked ? `${tracked.toFixed(1)} h on ${daysOn} of the last ${DD.length} tracked days` : `Not played since tracking began ${niceDate(DD[0]?.date + "T12:00:00Z", {month:"short", day:"numeric"})}`}</div>
+          ${barChart({data: daily, w: 1000, h: 150, label: "Hours per day in " + g.n, every: Math.ceil(daily.length/9), highlight: x => x.d.live, attrs: x => ` data-day="${x.d.date}"`,
+            tipFn: x => `<b>${niceDate(x.d.date + "T12:00:00Z", {weekday:"short",month:"short",day:"numeric"})}</b><div class='row'><span>${esc(g.n)}</span><span>${x.v.toFixed(1)} h</span></div><div class='row'><span>Whole day</span><span>${x.d.hours.toFixed(1)} h</span></div>`})}</div>
+        ${gameFriendsPanel(g)}
+        ${(() => { const ez = easyList().filter(t => t.g === name); return `<div class="gvtros${ez.length ? "" : " one"}">
+        <div class="gvpanel gvtro"><div class="kicker">Trophies earned${rarest ? ` · rarest: ${esc(rarest.n)} (${rarest.r.toFixed(1)}%)` : ""}</div>
+          <div class="tl">${tiers}</div>
+          ${tro.length ? `<div class="grid-i">${tro.map(t => `<div class="ti" style="--tc:${TIERS[t.t][1]}"${tAttr(t)} data-tip="${tTip(t)}"><img loading="lazy" src="${img(t.i)}" alt=""></div>`).join("")}</div>` : `<p class="sub" style="margin:0">${defined ? "None earned yet." : "This game has no trophies."}</p>`}</div>
+        ${ez.length ? `<div class="gvpanel gvtro"><div class="kicker">Easiest left · ${ez.filter(t => t.r >= 50).length} that half of players have</div><div class="gvez">${ez.map(t => ezRow(t)).join("")}</div></div>` : ""}</div>`; })()}
+      </div></div>
+    <p class="dvfoot">Hours and sessions are PSN lifetime totals (PS4/PS5). Newest trophies first · hover for details · click a trophy for more · click a bar for that day · Esc closes.</p>
+  </div>`, {bg: g.bg || g.cover});
+}
+
+// ---------- Wrapped story mode (#wrapped=YYYY) ----------
+const WR = {on:false, i:0, slides:[], timer:null, t0:0, left:0, paused:false, DUR:7000};
+function wrapSlides(Y){
+  const D = DATA, G = D.games, GM = Object.fromEntries(G.map(g => [g.n, g]));
+  const yr = iso => iso ? dayKey(iso).slice(0,4) : "";
+  const T = D.trophies.filter(t => t.at), TY = T.filter(t => yr(t.at) === String(Y)), TP = T.filter(t => yr(t.at) === String(Y-1));
+  const art = n => { const g = GM[n]; return g && (g.bg || g.cover || g.icon); };
+  const cover = n => { const g = GM[n]; return g && (g.cover || g.bg || g.icon); };
+  const S = [];
+  const played = G.filter(g => g.h != null), top = played[0];
+  // 1 intro
+  S.push({bg: art(top?.n), html: `<div class="wk">PlayStation Wrapped</div><h1 class="wh">Your ${Y} on PlayStation</h1><p class="wp">Trophies, obsessions and questionable bedtimes. Tap to skip ahead.</p>`});
+  // 2 trophies this year
+  if (TY.length){
+    const tc = {p:0,g:0,s:0,b:0}; for (const t of TY) tc[t.t]++;
+    const d = TP.length ? TY.length - TP.length : null;
+    S.push({bg: art(TY[TY.length-1].g), html: `<div class="wk">Trophies in ${Y}</div><div class="wbig" data-count="${TY.length}">0</div>
+      <p class="wp">${["p","g","s","b"].filter(k => tc[k]).map(k => `<b style="color:${TIERS[k][1]}">${tc[k]}</b> ${TIERS[k][0].toLowerCase()}`).join(" · ")}</p>
+      ${d != null ? `<div class="wtag">${d >= 0 ? `${fmt(d)} more than ${Y-1}` : `${fmt(-d)} fewer than ${Y-1}`}</div>` : ""}`});
+  }
+  // 3 most-trophied games this year
+  const byG = {}; for (const t of TY) byG[t.g] = (byG[t.g]||0) + 1;
+  const tg = Object.entries(byG).sort((a,b) => b[1]-a[1]).slice(0,5);
+  if (tg.length >= 2) S.push({bg: art(tg[0][0]), html: `<div class="wk">Where the trophies came from</div><h1 class="wh">Your top games of ${Y}</h1>
+      <div class="wtop5">${tg.map(([n,c],i) => `<div class="wt5"><div class="im">${cover(n) ? `<img src="${img(cover(n), 420)}" alt="">` : ""}<div class="rk">${i+1}</div></div><div class="n">${esc(n)}</div><div class="v">${c} trophies</div></div>`).join("")}</div>`});
+  // 4 new obsessions: games first played this year, by hours
+  const fresh = played.filter(g => yr(g.first) === String(Y)).sort((a,b) => b.h - a.h);
+  if (fresh.length){
+    const f = fresh[0];
+    S.push({bg: art(f.n), html: `<div class="wk">New in ${Y}</div><div class="wposter">${cover(f.n) ? `<img src="${img(cover(f.n), 600)}" alt="">` : ""}</div>
+      <h1 class="wh">${esc(f.n)}</h1><p class="wp">You started <b>${fresh.length}</b> new game${fresh.length === 1 ? "" : "s"} this year. This one hooked you hardest: <b>${fmt(f.h)} hours</b>${f.first ? ` since ${niceDate(f.first, {month:"long"})}` : ""}.</p>`});
+  }
+  // 5 rarest trophy
+  const rare = TY.filter(t => t.r != null).sort((a,b) => a.r - b.r)[0];
+  if (rare) S.push({bg: art(rare.g), html: `<div class="wk">Your rarest trophy of ${Y}</div>
+      <div class="wtrophy" style="--tc:${TIERS[rare.t][1]}"><img src="${img(rare.i)}" alt=""></div>
+      <h1 class="wh" style="font-size:clamp(30px,4.2vw,64px)">${esc(rare.n)}</h1>
+      <p class="wp">${esc(rare.g)}. Only <b>${rare.r.toFixed(1)}%</b> of players have it.</p>${rare.r < 5 ? `<div class="wtag">Ultra rare</div>` : ""}`});
+  // 6 biggest trophy day
+  const bd = {}; for (const t of TY) (bd[dayKey(t.at)] ||= []).push(t);
+  const bk = Object.keys(bd).sort((a,b) => bd[b].length - bd[a].length)[0];
+  if (bk && bd[bk].length > 1){
+    const gs = [...new Set(bd[bk].map(t => t.g))];
+    S.push({bg: art(gs[0]), html: `<div class="wk">Your biggest trophy day</div><div class="wbig" data-count="${bd[bk].length}">0</div>
+      <p class="wp">trophies on <b>${niceDate(bk + "T12:00:00Z", {weekday:"long", month:"long", day:"numeric"})}</b>, mostly in ${esc(gs.slice(0,2).join(" and "))}.</p>`});
+  }
+  // 7 night owl
+  if (TY.length >= 10){
+    const hf = new Intl.DateTimeFormat("en-US",{timeZone:TZ,hour:"numeric",hourCycle:"h23"});
+    const hrs = Array(24).fill(0); for (const t of TY) hrs[+hf.format(new Date(t.at))]++;
+    const night = hrs.slice(0,5).reduce((a,b)=>a+b,0) + hrs[22] + hrs[23], pct = Math.round(night / TY.length * 100);
+    const pk = hrs.indexOf(Math.max(...hrs)), hl = h => h === 0 ? "midnight" : h < 12 ? h + "am" : h === 12 ? "noon" : (h-12) + "pm";
+    S.push({html: `<div class="wk">After dark</div><div class="wbig" data-count="${pct}" data-suffix="%">0</div>
+      <p class="wp">of your ${Y} trophies popped between 10pm and 5am. Your busiest hour was <b>${hl(pk)}</b>.</p>
+      <div class="wtag">${pct >= 40 ? "Certified night owl" : pct >= 20 ? "Late-night regular" : "Reasonable bedtime"}</div>`});
+  }
+  // 8 tracked hours this year
+  const dd = D.daily.filter(d => d.date.startsWith(String(Y)));
+  if (dd.length >= 3){
+    const tot = dd.reduce((a,d)=>a+d.hours,0), wk = tot / dd.length * 7, best = dd.reduce((a,d) => d.hours > a.hours ? d : a);
+    const verdict = wk < 5 ? "Casual" : wk < 15 ? "Side hustle" : wk < 35 ? "Part-time job" : "Full-time job";
+    S.push({bg: art(Object.entries(best.games).sort((a,b)=>b[1]-a[1])[0]?.[0]), html: `<div class="wk">Since tracking began ${niceDate(dd[0].date + "T12:00:00Z", {month:"short", day:"numeric"})}</div>
+      <div class="wbig" data-count="${Math.round(tot)}" data-suffix="h">0</div>
+      <p class="wp">over ${dd.length} days, about <b>${wk.toFixed(1)} hours a week</b>. Biggest day: <b>${best.hours.toFixed(1)}h</b> on ${niceDate(best.date + "T12:00:00Z", {month:"short", day:"numeric"})}.</p>
+      <div class="wtag">Gaming is your ${verdict.toLowerCase()}</div>`});
+  }
+  // 9 the forever game
+  if (top){
+    const allH = played.reduce((a,g)=>a+g.h,0);
+    S.push({bg: art(top.n), html: `<div class="wk">Your forever game</div><div class="wposter">${cover(top.n) ? `<img src="${img(cover(top.n), 600)}" alt="">` : ""}</div>
+      <h1 class="wh">${esc(top.n)}</h1><p class="wp"><b>${fmt(top.h)} hours</b> all-time, ${(top.h/allH*100).toFixed(0)}% of everything you've ever played. That's ${(top.h/24).toFixed(0)} full days.</p>`});
+  }
+  // 10 the platinum ghost
+  const P = D.profile, totalT = P.counts.reduce((a,b)=>a+b,0);
+  S.push({html: `<div class="wk">Trophy level</div><div class="wbig" data-count="${P.level}">0</div>
+    <p class="wp"><b>${fmt(totalT)}</b> trophies across your whole PlayStation life${P.counts[0] === 0 ? ` and still <b>zero platinums</b>. You play everything and grind nothing.` : `, <b>${P.counts[0]}</b> of them platinum.`}</p>
+    ${P.counts[0] === 0 ? `<div class="wtag">The Platinum Ghost</div>` : ""}`});
+  // 11 summary card
+  S.push({bg: art(top?.n), summary: true, html: `<div class="wk">PlayStation Wrapped</div><h1 class="wh" style="font-size:clamp(30px,4vw,60px)">${Y} in one screen</h1>
+    <div class="wsum">
+      <div><b>${fmt(TY.length)}</b><span>trophies in ${Y}</span></div>
+      <div><b>${fresh.length}</b><span>new games started</span></div>
+      <div><b>${rare ? rare.r.toFixed(1) + "%" : "—"}</b><span>rarest trophy</span></div>
+      ${tg[0] ? `<div class="wide">${cover(tg[0][0]) ? `<img src="${img(cover(tg[0][0]), 160)}" alt="">` : ""}<div><b style="font-size:clamp(18px,1.8vw,26px)">${esc(tg[0][0])}</b><span>most trophies of ${Y} (${tg[0][1]})</span></div></div>` : ""}
+      <div><b>${P.level}</b><span>trophy level</span></div>
+      <div><b>${top ? fmt(top.h) + "h" : "—"}</b><span>in your forever game</span></div>
+      <div><b>${dd.length >= 3 ? Math.round(dd.reduce((a,d)=>a+d.hours,0)) + "h" : "—"}</b><span>tracked since ${dd.length ? niceDate(dd[0].date + "T12:00:00Z", {month:"short"}) : "—"}</span></div>
+    </div><p class="wp" style="font-size:16px">Screenshot-safe: no PSN ID anywhere in Wrapped · Esc to exit</p>`});
+  return S;
+}
+function openWrapped(Y){
+  const el = $("#dayv");
+  stopWrapped();
+  WR.slides = wrapSlides(Y); WR.i = 0; WR.on = true; WR.paused = false; WR.Y = Y;
+  el.classList.add("open", "wrap"); document.body.classList.add("dv"); hideTip();
+  el.innerHTML = `<div class="wr" id="wr"><div class="wbg" id="wbg"></div>
+    <div class="wbars">${WR.slides.map(() => `<i><b></b></i>`).join("")}</div>
+    <div class="wtop"><span>${Y} Wrapped</span><span class="wctl"><button class="btn" id="dvp" title="Back (←)">‹</button><button class="btn" id="wpz" title="Pause (Space)">❚❚</button><button class="btn" id="dvn" title="Next (→)">›</button><button class="btn" id="dvx" title="Exit (Esc)">✕</button></span></div>
+    <div class="ws" id="ws"></div><div class="wpaused" id="wpd"></div></div>`;
+  $("#dvx").onclick = e => { e.stopPropagation(); closeDay(); };
+  $("#dvp").onclick = e => { e?.stopPropagation?.(); wrGo(WR.i - 1); };
+  $("#dvn").onclick = e => { e?.stopPropagation?.(); wrGo(WR.i + 1); };
+  $("#wpz").onclick = e => { e.stopPropagation(); wrPause(); };
+  $("#wr").onclick = e => { if (e.target.closest(".wtop")) return; e.clientX < innerWidth * .3 ? wrGo(WR.i - 1) : wrGo(WR.i + 1); };
+  wrGo(0);
+}
+function wrGo(i){
+  if (i < 0) i = 0;
+  if (i >= WR.slides.length){ wrPause(true); return; }
+  WR.i = i; const s = WR.slides[i];
+  $("#wbg").style.backgroundImage = s.bg ? `url('${img(s.bg, 1200)}')` : "none";
+  const ws = $("#ws"); ws.innerHTML = s.html;
+  ws.querySelectorAll("[data-count]").forEach(el => { const n = +el.dataset.count, suf = el.dataset.suffix || "", t0 = performance.now(), dur = 1400;
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const step = t => { const k = reduce ? 1 : Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+      el.innerHTML = fmt(n * e) + (suf ? `<small>${suf}</small>` : ""); if (k < 1 && WR.on) requestAnimationFrame(step); };
+    requestAnimationFrame(step); });
+  $("#wr").querySelectorAll(".wbars i").forEach((b, k) => { b.classList.toggle("done", k < i); b.firstChild.style.transition = "none"; b.firstChild.style.width = k < i ? "100%" : "0"; });
+  WR.left = s.summary ? Infinity : WR.DUR;
+  if (!WR.paused) wrRun();
+  else { $("#wpd").textContent = "PAUSED · SPACE TO RESUME"; }
+}
+function wrRun(){
+  clearTimeout(WR.timer);
+  const bar = $("#wr").querySelectorAll(".wbars i")[WR.i].firstChild;
+  if (WR.left === Infinity){ bar.style.width = "100%"; $("#wpd").textContent = ""; return; }
+  WR.t0 = performance.now();
+  bar.style.transition = "none"; bar.style.width = (100 * (1 - WR.left / WR.DUR)) + "%"; void bar.offsetWidth;
+  bar.style.transition = `width ${WR.left}ms linear`; bar.style.width = "100%";
+  WR.timer = setTimeout(() => wrGo(WR.i + 1), WR.left);
+  $("#wpd").textContent = "";
+}
+function wrPause(forceStop){
+  if (!WR.on) return;
+  if (forceStop === true || !WR.paused){
+    WR.paused = true; clearTimeout(WR.timer);
+    if (WR.left !== Infinity){ WR.left = Math.max(0, WR.left - (performance.now() - WR.t0));
+      const bar = $("#wr").querySelectorAll(".wbars i")[WR.i].firstChild, w = getComputedStyle(bar).width; bar.style.transition = "none"; bar.style.width = w; }
+    $("#wpd").textContent = "PAUSED · SPACE TO RESUME"; $("#wpz").textContent = "▶";
+  } else { WR.paused = false; $("#wpz").textContent = "❚❚"; wrRun(); }
+}
+function stopWrapped(){ WR.on = false; clearTimeout(WR.timer); }
+
+// ---------- easy trophies (#easy or #easy=<game>) ----------
+const EZ = {min: 50};
+function ezRow(t, hidden){
+  const yt = `https://www.youtube.com/results?search_query=${encodeURIComponent(`${t.g} ${t.n} trophy`)}`, dg = `https://duckduckgo.com/?q=${encodeURIComponent(`${t.g} "${t.n}" trophy guide`)}`;
+  return `<div class="ezt"${tAttr(t)}${hidden ? ` hidden` : ""}><div class="ic" style="--tc:${TIERS[t.t][1]}" title="${TIERS[t.t][0]}">${t.i ? `<img loading="lazy" src="${img(t.i)}" alt="">` : ""}</div>
+    <div style="min-width:0"><div class="n">${esc(t.n)}</div><div class="d">${esc(t.d)}</div></div>
+    <div class="r"><div class="pct">${t.r.toFixed(1)}%<small>of players</small></div><div class="lk"><a href="${yt}" target="_blank" rel="noopener noreferrer">▶ Video</a><a href="${dg}" target="_blank" rel="noopener noreferrer">Guide</a></div></div></div>`;
+}
+function easyList(){
+  // PS4 + PS5 versions of a game share a name and list the same trophies twice: keep the commoner copy
+  if (DATA._ez) return DATA._ez;
+  const seen = new Map();
+  for (const t of DATA.todo || []){ const k = t.g + "\u0000" + t.n, o = seen.get(k); if (!o || t.r > o.r) seen.set(k, t); }
+  return DATA._ez = [...seen.values()].sort((a,b) => b.r - a.r);
+}
+function openEasy(q){
+  const todo = easyList(), GM = Object.fromEntries(DATA.games.map(g => [g.n, g]));
+  showView(`<div class="dvw">
+    <div class="dvhead"><h1><small>Quick wins in games you've played</small>Easy trophies</h1>${navBtns()}</div>
+    <div class="ezbar"><input id="ezq" placeholder="Filter by game or trophy…" value="${esc(q)}">
+      <div class="seg" id="ezmin">${[70,50,30,10].map(v => `<button data-v="${v}" class="${v === EZ.min ? "on" : ""}">${v}%+</button>`).join("")}</div>
+      <span class="ezsum" id="ezsum"></span></div>
+    <div class="ezlist" id="ezl"></div>
+    <p class="dvfoot">"%" = share of PSN players who own the game and have the trophy, so higher = easier. Base game only (DLC skipped), PS4/PS5 only, platinums skipped. Online/multiplayer trophies may need servers that are gone. Video/Guide open a YouTube or DuckDuckGo search. Esc closes.</p>
+  </div>`);
+  const draw = () => {
+    const qq = $("#ezq").value.trim().toLowerCase();
+    const list = todo.filter(t => t.r >= EZ.min && (!qq || t.g.toLowerCase().includes(qq) || (t.n || "").toLowerCase().includes(qq)));
+    const by = {}; for (const t of list) (by[t.g] ||= []).push(t);
+    const games = Object.entries(by).sort((a,b) => b[1].length - a[1].length || b[1][0].r - a[1][0].r);
+    $("#ezsum").textContent = `${list.length} troph${list.length === 1 ? "y" : "ies"} in ${games.length} game${games.length === 1 ? "" : "s"}`;
+    $("#ezl").innerHTML = games.length ? games.map(([n, ts]) => { const g = GM[n] || {}, art = g.cover || g.icon || g.bg, SHOW = 6;
+      return `<div class="ezg"><div class="ezh" data-game="${esc(n)}" title="Open ${esc(n)}">${art ? `<img loading="lazy" src="${img(art, 160)}" alt="">` : "<span></span>"}
+          <div style="min-width:0"><div class="t">${esc(n)}</div><div class="m">${g.prog != null ? `${g.prog}% complete` : ""}${g.h != null ? ` · ${fmt(g.h)} h played` : ""}${g.last ? ` · last ${niceDate(g.last, {month:"short", year:"numeric"})}` : ""}</div></div>
+          <div class="c">${ts.length}<small>EASY</small></div></div>
+        ${ts.map((t, i) => ezRow(t, i >= SHOW)).join("")}
+        ${ts.length > SHOW ? `<button class="ezmore">Show ${ts.length - SHOW} more</button>` : ""}</div>`; }).join("")
+      : `<div class="panel" style="text-align:center;padding:40px;grid-column:1/-1"><div class="kicker">Nothing here</div><p class="sub" style="margin:8px 0 0">No unearned trophies at ${EZ.min}%+${qq ? ` matching "${esc(qq)}"` : ""}. Try a lower bar.</p></div>`;
+    $("#ezl").querySelectorAll(".ezmore").forEach(b => b.onclick = e => { e.stopPropagation(); b.parentNode.querySelectorAll(".ezt[hidden]").forEach(x => x.hidden = false); b.remove(); });
+  };
+  $("#ezq").oninput = draw;
+  $("#ezmin").onclick = e => { const b = e.target.closest("button"); if (!b) return; EZ.min = +b.dataset.v; $("#ezmin").querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b)); draw(); };
+  draw();
+}
+
+// ---------- platinum chase (#plat or #plat=<game>) ----------
+const PL = {sort: "left", max: 10};
+const plHard = r => r >= 20 ? ["e", "Easy"] : r >= 5 ? ["m", "Medium"] : ["h", "Grind"];
+function openPlat(q){
+  const GM = Object.fromEntries(DATA.games.map(g => [g.n, g])), all = DATA.plats || [];
+  const enc = s => encodeURIComponent(s);
+  showView(`<div class="dvw">
+    <div class="dvhead"><h1><small>Unfinished platinums, closest first</small>Plat chase</h1>${navBtns()}</div>
+    <div class="ezbar"><input id="plq" placeholder="Filter by game…" value="${esc(q)}">
+      <div class="seg" id="plmax">${[5,10,15,25].map(v => `<button data-v="${v}" class="${v === PL.max ? "on" : ""}">≤${v} left</button>`).join("")}</div>
+      <div class="seg" id="plsort">${[["left","Fewest left"],["hard","Easiest"]].map(([v,l]) => `<button data-v="${v}" class="${v === PL.sort ? "on" : ""}">${l}</button>`).join("")}</div>
+      <span class="ezsum" id="plsum"></span></div>
+    <div class="ezlist" id="pll"></div>
+    <p class="dvfoot">Each PS4/PS5 version is its own trophy list and its own platinum. Counts are base-game trophies only (DLC isn't needed for the plat). "Hardest left" = the rarest trophy still missing: Easy 20%+ of players, Medium 5–20%, Grind under 5%. Online trophies may need servers that are gone. Guide/video links open searches (PowerPyx, PSNProfiles, YouTube). Esc closes.</p>
+  </div>`);
+  const draw = () => {
+    const qq = $("#plq").value.trim().toLowerCase();
+    let list = all.filter(p => p.left.length <= PL.max && (!qq || p.g.toLowerCase().includes(qq) || p.tt.toLowerCase().includes(qq)));
+    list = list.slice().sort(PL.sort === "hard" ? (a,b) => b.hard - a.hard || a.left.length - b.left.length : (a,b) => a.left.length - b.left.length || b.hard - a.hard);
+    $("#plsum").textContent = `${list.length} platinum${list.length === 1 ? "" : "s"} in reach`;
+    $("#pll").innerHTML = list.length ? list.map(p => { const g = GM[p.g] || {}, art = g.cover || p.icon || g.bg, SHOW = 6, [hc, hl] = plHard(p.hard), pct = Math.round(p.done / p.total * 100);
+      const pf = p.pf.replace(",", "/"), gq = `${p.tt} ${pf}`;
+      return `<div class="ezg plg"><div class="ezh" data-game="${esc(p.g)}" title="Open ${esc(p.g)}">${art ? `<img loading="lazy" src="${img(art, 160)}" alt="">` : "<span></span>"}
+          <div style="min-width:0"><div class="t">${esc(p.tt)}</div><div class="m">${esc(pf)} · ${p.done}/${p.total} done${g.h != null ? ` · ${fmt(g.h)} h played` : ""}<span class="plhard ${hc}" title="Rarest trophy left: ${p.hard.toFixed(1)}% of players">${hl}</span></div>
+          <div class="plbar"><i style="width:${pct}%"></i></div></div>
+          <div class="c">${p.left.length}<small>TO PLAT</small></div></div>
+        <div class="plinfo">${p.pi ? `<img loading="lazy" src="${img(p.pi)}" alt="">` : "<span></span>"}<div style="min-width:0">
+          <div class="n">🏆 ${esc(p.pn || "Platinum")}${p.r != null ? ` <span class="ezsum">· ${p.r.toFixed(1)}% of players have it</span>` : ""}</div>
+          <div class="lk"><a href="https://duckduckgo.com/?q=${enc(`powerpyx ${p.tt} trophy guide roadmap`)}" target="_blank" rel="noopener noreferrer">Roadmap (PowerPyx)</a><a href="https://duckduckgo.com/?q=${enc(`psnprofiles ${p.tt} trophy guide`)}" target="_blank" rel="noopener noreferrer">PSNProfiles guide</a><a href="https://www.youtube.com/results?search_query=${enc(`${gq} platinum trophy guide`)}" target="_blank" rel="noopener noreferrer">▶ Plat walkthrough</a><a href="https://www.youtube.com/results?search_query=${enc(`${p.tt} all collectibles`)}" target="_blank" rel="noopener noreferrer">▶ Collectibles</a></div></div></div>
+        ${p.left.map((t, i) => ezRow(t, i >= SHOW)).join("")}
+        ${p.left.length > SHOW ? `<button class="ezmore">Show ${p.left.length - SHOW} more</button>` : ""}</div>`; }).join("")
+      : `<div class="panel" style="text-align:center;padding:40px;grid-column:1/-1"><div class="kicker">Nothing here</div><p class="sub" style="margin:8px 0 0">No started platinums with ≤${PL.max} left${qq ? ` matching "${esc(qq)}"` : ""}.</p></div>`;
+    $("#pll").querySelectorAll(".ezmore").forEach(b => b.onclick = e => { e.stopPropagation(); b.parentNode.querySelectorAll(".ezt[hidden]").forEach(x => x.hidden = false); b.remove(); });
+  };
+  if (q && !all.some(p => p.left.length <= PL.max && p.g.toLowerCase().includes(q.toLowerCase()))) PL.max = 25;
+  $("#plmax").querySelectorAll("button").forEach(x => x.classList.toggle("on", +x.dataset.v === PL.max));
+  $("#plq").oninput = draw;
+  $("#plmax").onclick = e => { const b = e.target.closest("button"); if (!b) return; PL.max = +b.dataset.v; $("#plmax").querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b)); draw(); };
+  $("#plsort").onclick = e => { const b = e.target.closest("button"); if (!b) return; PL.sort = b.dataset.v; $("#plsort").querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b)); draw(); };
+  draw();
+}
+
+// ---------- trophy detail card (click any trophy; ←/→ steps through the list it came from) ----------
+const TREG = [], TRO = {list: [], i: 0};
+const tAttr = t => { if (t._id == null){ t._id = TREG.length; TREG.push(t); } return ` data-trophy="${t._id}" tabindex="0" role="button"`; };
+let RANKS = null;
+const rankList = () => (RANKS && RANKS.D === DATA) ? RANKS : (RANKS = Object.assign(DATA.trophies.filter(x => x.at && x.r != null).sort((a,b) => a.r - b.r), {D: DATA}));
+function trophyHTML(t){
+  const g = DATA.games.find(x => x.n === t.g), [rl, rc] = rarity(t.r), tier = TIERS[t.t];
+  const st = (v, l) => `<div class="tro-st"><div class="v">${v}</div><div class="l">${l}</div></div>`;
+  const stats = [st(t.r != null ? t.r.toFixed(1) + "%" : "—", "of players have it")];
+  let strip = "", dayBtn = "";
+  if (t.at){
+    const gt = DATA.trophies.filter(x => x.g === t.g && x.at).sort((a,b) => a.at < b.at ? -1 : 1), n = gt.indexOf(t) + 1;
+    const defined = g?.defined ? g.defined.reduce((a,b) => a+b, 0) : null, day = dayKey(t.at);
+    stats.push(st(niceDate(t.at), niceDate(t.at, {weekday:"long", hour:"numeric", minute:"2-digit"})));
+    if (n) stats.push(st(ordn(n), `trophy you earned in this game (${gt.length} earned${defined ? ` of ${defined}` : ""})`));
+    if (t.r != null){ const R = rankList(); stats.push(st("#" + fmt(R.filter(x => x.r < t.r).length + 1), `rarest of your ${fmt(R.length)} trophies`)); }
+    if (g?.first){ const dd = Math.floor((new Date(t.at) - new Date(g.first)) / 864e5); if (dd >= 0) stats.push(st(dd === 0 ? "Day 1" : `Day ${fmt(dd + 1)}`, "of playing this game")); }
+    const dly = DATA.daily.find(d => d.date === day);
+    if (dly){ const h = dly.games[t.g]; if (h) stats.push(st(`${h.toFixed(1)} h`, "in this game that day")); dayBtn = `<a href="#day=${day}" data-day="${day}">📅 Open that day</a>`; }
+    const sd = gt.filter(x => dayKey(x.at) === day);
+    if (sd.length > 1) strip = `<div class="tro-sk">Same day in this game · ${sd.length} trophies</div><div class="tro-strip">${sd.map(x => `<div class="ti${x === t ? " on" : ""}" style="--tc:${TIERS[x.t][1]}"${tAttr(x)} title="${esc(x.n)}"><img src="${img(x.i)}" alt=""></div>`).join("")}</div>`;
+  } else stats.push(st("Not yet", "still on your list"));
+  const q = encodeURIComponent;
+  return `<div class="tro" style="--tc:${tier[1]}">
+    <div class="tro-nav"><span class="cnt">${TRO.list.length > 1 ? `${TRO.i + 1} / ${TRO.list.length}` : ""}</span>${TRO.list.length > 1 ? `<button class="btn" id="trp" ${TRO.i ? "" : "disabled"} title="Previous (←)">‹ Prev</button><button class="btn" id="trn" ${TRO.i < TRO.list.length - 1 ? "" : "disabled"} title="Next (→)">Next ›</button>` : ""}<button class="btn" id="trx" title="Close (Esc)">✕ Close</button></div>
+    <div class="tro-top"><div class="tro-ic">${t.i ? `<img src="${img(t.i)}" alt="">` : ""}</div>
+      <div style="min-width:0"><div class="tro-k">${tier[0]}${rl ? `<span class="rarity ${rc}">${rl}</span>` : ""}</div>
+        <div class="tro-n">${esc(t.n)}</div><div class="tro-d">${esc(t.d) || "<i>No description.</i>"}</div>
+        <span class="tro-g"${g ? ` data-game="${esc(g.n)}" title="Open the game page"` : ""}>${esc(t.g)}${g ? " ›" : ""}</span></div></div>
+    <div class="tro-bar" title="${t.r != null ? t.r.toFixed(1) + "% of players" : ""}"><i style="width:${Math.min(100, t.r || 0)}%"></i></div>
+    <div class="tro-stats">${stats.join("")}</div>${strip}
+    <div class="tro-act">${dayBtn}<a href="https://www.youtube.com/results?search_query=${q(`${t.g} ${t.n} trophy`)}" target="_blank" rel="noopener noreferrer">▶ Video</a><a href="https://duckduckgo.com/?q=${q(`${t.g} "${t.n}" trophy guide`)}" target="_blank" rel="noopener noreferrer">Guide</a><a href="https://duckduckgo.com/?q=${q(`psnprofiles ${t.g} ${t.n} trophy`)}" target="_blank" rel="noopener noreferrer">PSNProfiles</a></div>
+  </div>`;
+}
+function openTrophy(el){
+  const scope = el.closest(".tro-strip,.grid-i,.dvtro,.rare,.ezg,.vsm") || el.parentElement;
+  const els = [...scope.querySelectorAll("[data-trophy]")];
+  TRO.list = els.map(x => TREG[+x.dataset.trophy]).filter(Boolean);
+  TRO.i = Math.max(0, TRO.list.indexOf(TREG[+el.dataset.trophy]));
+  showTrophy();
+}
+function showTrophy(){
+  const t = TRO.list[TRO.i]; if (!t) return closeTrophy();
+  const el = $("#trov"); el.innerHTML = trophyHTML(t);
+  el.classList.add("open"); document.body.classList.add("tv"); hideTip();
+  $("#trx").focus({preventScroll: true});
+}
+function closeTrophy(){ const el = $("#trov"); el.classList.remove("open"); el.innerHTML = ""; document.body.classList.remove("tv"); }
+const troGo = d => { const j = TRO.i + d; if (j < 0 || j >= TRO.list.length) return; TRO.i = j; showTrophy(); };
+
+function closeDay(){
+  stopWrapped();
+  const el = $("#dayv"); el.classList.remove("open", "wrap"); el.innerHTML = ""; document.body.classList.remove("dv"); hideTip();
+  if (/^#(day|week|game|fgame|vs|wrapped|easy|plat)/.test(location.hash)) history.replaceState(null, "", location.pathname + location.search);
+}
+function route(){
+  if (!DATA) return;
+  const h = location.hash; let m;
+  const lastDay = DATA.daily.length ? DATA.daily[DATA.daily.length-1].date : null;
+  if (h === "#day=today" && lastDay) openDay(lastDay);       // links from Mission Control
+  else if (h === "#week=this" && lastDay) openWeek(lastDay);
+  else if ((m = h.match(/^#day=(\d{4}-\d{2}-\d{2})$/))) openDay(m[1]);
+  else if ((m = h.match(/^#week=(\d{4}-\d{2}-\d{2})$/))) openWeek(m[1]);
+  else if ((m = h.match(/^#wrapped(?:=(\d{4}))?$/))) openWrapped(+(m[1] || new Date().getFullYear()));
+  else if ((m = h.match(/^#easy(?:=(.*))?$/))) { let q = ""; try { q = decodeURIComponent(m[1] || ""); } catch(e) {} openEasy(q); }
+  else if ((m = h.match(/^#plat(?:=(.*))?$/))) { let q = ""; try { q = decodeURIComponent(m[1] || ""); } catch(e) {} openPlat(q); }
+  else if ((m = h.match(/^#friend=(\d+)$/))) openFriend(+m[1]);
+  else if ((m = h.match(/^#fgame=(.+)$/))) { let n; try { n = decodeURIComponent(m[1]); } catch(e) { return closeDay(); } openFriendGame(n); }
+  else if ((m = h.match(/^#vs=(.+)$/))) { let n; try { n = decodeURIComponent(m[1]); } catch(e) { return closeDay(); } openVs(n);
+    const g = DATA.games.find(x => x.n === n); return (g && (g.bg || g.cover)) ? themeGame(g) : themeForDay(DATA); }
+  else if ((m = h.match(/^#game=(.+)$/))) { let n; try { n = decodeURIComponent(m[1]); } catch(e) { return closeDay(); } openGame(n);
+    const g = DATA.games.find(x => x.n === n); return (g && (g.bg || g.cover)) ? themeGame(g) : themeForDay(DATA); }
+  else closeDay();
+  themeForDay(DATA);
+}
+window.addEventListener("hashchange", route);
+document.addEventListener("click", e => {
+  const tv = $("#trov");
+  if (tv.classList.contains("open")){
+    if (e.target === tv || e.target.closest("#trx")) return closeTrophy();
+    if (e.target.closest("#trp")) return troGo(-1);
+    if (e.target.closest("#trn")) return troGo(1);
+    const ct = e.target.closest("[data-trophy]");
+    if (ct && tv.contains(ct)) return openTrophy(ct);
+    if (!tv.contains(e.target)) return;
+    if (!e.target.closest("[data-day],[data-game]")) return;   // links inside the card just open
+    e.preventDefault(); closeTrophy();                         // day/game links fall through to the router below
+  }
+  const tr = e.target.closest("[data-trophy]");
+  if (tr && !e.target.closest("a") && !$("#dayv").classList.contains("wrap")) return openTrophy(tr);
+  const wb = e.target.closest("[data-wrapped]");
+  if (wb){ location.hash = "wrapped=" + wb.dataset.wrapped; return; }
+  const eb = e.target.closest("[data-easy]");
+  if (eb){ location.hash = "easy" + (eb.dataset.easy ? "=" + encodeURIComponent(eb.dataset.easy) : ""); return; }
+  const pb = e.target.closest("[data-plat]");
+  if (pb){ location.hash = "plat" + (pb.dataset.plat ? "=" + encodeURIComponent(pb.dataset.plat) : ""); return; }
+  const lbt = e.target.closest("[data-lb]");
+  if (lbt && !lbt.disabled){ const sq = lbt.closest(".panel"), w = lbt.dataset.lb;
+    sq.querySelectorAll("[data-lb]").forEach(b => b.classList.toggle("on", b === lbt));
+    sq.querySelectorAll("[data-lbk],[data-lbp]").forEach(x => x.hidden = (x.dataset.lbk || x.dataset.lbp) !== w); return; }
+  if ($("#dayv").classList.contains("wrap")) return;   // story mode handles its own clicks
+  const fpb = e.target.closest("[data-fplats]");
+  if (fpb){ const pn = $("#fplats"); if (pn){ pn.hidden = !pn.hidden; fpb.classList.toggle("on", !pn.hidden);
+    if (!pn.hidden) pn.scrollIntoView({behavior: "smooth", block: "nearest"}); } return; }
+  const vb = e.target.closest("[data-vs]");
+  if (vb){ location.hash = "vs=" + encodeURIComponent(vb.dataset.vs); return; }
+  const vf = e.target.closest("[data-vsf],[data-vss]");
+  if (vf && VS.d){ if (vf.dataset.vsf) VS.f = vf.dataset.vsf; else VS.s = vf.dataset.vss; vsRender(); $("#dayv .vsm")?.scrollTo(0, 0); return; }
+  const fg = e.target.closest("[data-fgame]");
+  if (fg){ location.hash = "fgame=" + encodeURIComponent(fg.dataset.fgame); return; }
+  const fb = e.target.closest("[data-friend]");
+  if (fb && !e.target.closest("[data-game]")){ location.hash = "friend=" + fb.dataset.friend; return; }
+  const t = e.target.closest("[data-day],[data-week],[data-game]");
+  if (!t) return;
+  if (t.dataset.day) location.hash = "day=" + t.dataset.day;
+  else if (t.dataset.week) location.hash = "week=" + t.dataset.week;
+  else location.hash = "game=" + encodeURIComponent(t.dataset.game);
+});
+document.addEventListener("keydown", e => {
+  if ($("#trov").classList.contains("open")){
+    if (e.key === "Escape"){ e.preventDefault(); closeTrophy(); }
+    else if (e.key === "ArrowLeft"){ e.preventDefault(); troGo(-1); }
+    else if (e.key === "ArrowRight"){ e.preventDefault(); troGo(1); }
+    else if ((e.key === "Enter" || e.key === " ") && e.target.dataset?.trophy){ e.preventDefault(); e.target.click(); }
+    return;
+  }
+  if (!$("#dayv").classList.contains("open")){
+    const d = e.target.dataset || {};
+    if ((e.key === "Enter" || e.key === " ") && (d.day || d.week || d.game || d.trophy)){ e.preventDefault(); e.target.click(); }
+    return;
+  }
+  if ((e.key === "Enter" || e.key === " ") && e.target.dataset?.trophy){ e.preventDefault(); e.target.click(); return; }
+  if (e.key === "Escape") closeDay();
+  else if (e.key === " " && WR.on){ e.preventDefault(); wrPause(); }
+  else if (e.key === "ArrowLeft") $("#dvp")?.click();
+  else if (e.key === "ArrowRight") $("#dvn")?.click();
+}, true);
+
+async function load(){
+  const r = await fetch("/data.json");
+  if (!r.ok){ $("#app").innerHTML = `<div class="loading">First build still running. Refresh in a few minutes.</div>`; return; }
+  const D = await r.json();
+  await themeForDay(D);
+  render(D);
+  route();
+}
+load();
+</script>
+</body>
+</html>

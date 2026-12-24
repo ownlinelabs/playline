@@ -1,0 +1,12 @@
+services:
+  playline:
+    build: .
+    container_name: playline
+    restart: unless-stopped
+    env_file:
+      - .env
+    ports:
+      - "${PLAYLINE_PORT:-8790}:8790"
+      - "127.0.0.1:${PLAYLINE_PUBLIC_PORT:-8791}:8791"
+    volumes:
+      - ./data:/data

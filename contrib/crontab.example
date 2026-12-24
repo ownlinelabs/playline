@@ -1,0 +1,20 @@
+# Example cron jobs for Playline (adjust paths and timezone)
+PLAYLINE_DIR=/home/you/playline
+PLAYLINE_DATA_DIR=/home/you/.local/share/playline
+PLAYLINE_TZ=UTC
+
+# Nightly playtime snapshot (04:00 local)
+0 4 * * * /usr/bin/python3 $PLAYLINE_DIR/playline.py snapshot >> $PLAYLINE_DATA_DIR/cron.log 2>&1
+
+# Nightly dashboard rebuild (04:20 local)
+20 4 * * * /usr/bin/python3 $PLAYLINE_DIR/server.py build >> $PLAYLINE_DATA_DIR/cron.log 2>&1
+
+# Live session + timeline check every 10 minutes
+*/10 * * * * /usr/bin/python3 $PLAYLINE_DIR/playline.py live >> $PLAYLINE_DATA_DIR/cron.log 2>&1
+
+# Optional: friends snapshot every 2 hours + live presence every 10 minutes
+15 */2 * * * /usr/bin/python3 $PLAYLINE_DIR/friends.py snapshot >> $PLAYLINE_DATA_DIR/cron.log 2>&1
+7-59/10 * * * * /usr/bin/python3 $PLAYLINE_DIR/friends.py live >> $PLAYLINE_DATA_DIR/cron.log 2>&1
+
+# Optional: Monday morning email summary (requires PLAYLINE_EMAIL + msmtp)
+# 0 8 * * 1 /usr/bin/python3 $PLAYLINE_DIR/playline.py report --email >> $PLAYLINE_DATA_DIR/cron.log 2>&1
