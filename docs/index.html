@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Playline — Full-Screen Screenshots</title>
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #110c14;
+    --panel: #1b1420;
+    --accent: #ff6ec7;
+    --accent2: #60a5fa;
+    --text: #f3f6fc;
+    --dim: #b4c0d4;
+    --line: rgba(255,255,255,0.12);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: radial-gradient(1100px 600px at 15% -10%, color-mix(in srgb, var(--accent) 18%, transparent), transparent 60%),
+                radial-gradient(900px 520px at 90% 0%, color-mix(in srgb, var(--accent2) 14%, transparent), transparent 55%),
+                var(--bg);
+    color: var(--text);
+    font: 400 18px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    min-height: 100vh;
+  }
+  .wrap { max-width: 1440px; margin: 0 auto; padding: 40px 28px 72px; }
+  .badge {
+    display: inline-block; font-size: 13px; font-weight: 700; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--accent); margin-bottom: 10px;
+  }
+  h1 { font-size: clamp(36px, 5vw, 58px); line-height: 1.06; letter-spacing: -0.02em; }
+  .lead { color: var(--dim); font-size: 20px; max-width: 72ch; margin-top: 14px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px; padding: 12px 22px;
+    border-radius: 999px; font-size: 16px; font-weight: 600; text-decoration: none;
+    background: var(--accent); color: #071018; transition: transform .15s, filter .15s;
+  }
+  .btn:hover { transform: translateY(-1px); filter: brightness(1.08); }
+  .btn.ghost { background: rgba(255,255,255,0.07); color: var(--text); border: 1px solid var(--line); }
+  .hint { color: var(--dim); font-size: 15px; margin-top: 28px; }
+  .grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(540px, 1fr));
+    gap: 28px; margin-top: 22px;
+  }
+  @media (max-width: 620px) { .grid { grid-template-columns: 1fr; } }
+  .card {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 16px;
+    overflow: hidden; cursor: pointer; transition: transform .18s, border-color .18s, box-shadow .18s;
+    box-shadow: 0 18px 44px rgba(0,0,0,0.42);
+  }
+  .card:hover, .card:focus-visible {
+    transform: translateY(-3px); border-color: var(--accent);
+    box-shadow: 0 24px 56px rgba(0,0,0,0.55); outline: none;
+  }
+  .thumb { position: relative; background: #05070c; aspect-ratio: 1456 / 1000; overflow: hidden; }
+  .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .zoom-tag {
+    position: absolute; right: 14px; bottom: 14px; padding: 7px 14px; border-radius: 999px;
+    background: rgba(6,10,18,0.82); border: 1px solid rgba(255,255,255,0.22);
+    font-size: 14px; font-weight: 600; color: #fff; backdrop-filter: blur(8px);
+  }
+  .meta { padding: 20px 24px 24px; }
+  .meta h2 { font-size: 22px; margin-bottom: 8px; color: #fff; }
+  .meta p { font-size: 16px; color: var(--dim); }
+
+  /* Fullscreen Lightbox */
+  .lb {
+    position: fixed; inset: 0; z-index: 100; background: rgba(4,6,12,0.96);
+    display: none; flex-direction: column; padding: 18px 24px 22px; gap: 14px;
+  }
+  .lb.on { display: flex; }
+  .lb-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .lb-title { font-size: 22px; font-weight: 700; }
+  .lb-sub { font-size: 16px; color: var(--dim); margin-top: 2px; }
+  .lb-btns { display: flex; gap: 10px; flex: none; }
+  .lb-btn {
+    border: 1px solid var(--line); background: rgba(255,255,255,0.1); color: #fff;
+    border-radius: 10px; padding: 10px 18px; font-size: 16px; font-weight: 600; cursor: pointer;
+  }
+  .lb-btn:hover { background: rgba(255,255,255,0.2); border-color: var(--accent); }
+  .lb-stage {
+    flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center;
+  }
+  .lb-stage img {
+    max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 10px;
+    border: 1px solid rgba(255,255,255,0.14); box-shadow: 0 24px 70px rgba(0,0,0,0.8);
+  }
+  footer { margin-top: 48px; color: var(--dim); font-size: 15px; border-top: 1px solid var(--line); padding-top: 20px; }
+  footer a { color: var(--accent); }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="badge">Self-Hosted PlayStation Wrapped, Trophy Hunter &amp; Squad Tracker</div>
+    <h1>Playline</h1>
+    <p class="lead">Nightly PlayStation playtime snapshots, Game-of-the-Day dynamic themes, Platinum Chase, and head-to-head squad trophy face-offs.</p>
+    <div class="actions">
+      <a class="btn" href="https://github.com/jackberrycarter/playline">View Source on GitHub</a>
+      <a class="btn ghost" href="https://hall.justin-and-dad.workers.dev/#room-playline-8b027">Back to the 3D Hall Room</a>
+    </div>
+    <p class="hint">Click any screenshot below to view it full-screen. Use Left / Right arrow keys to flip between views, or Esc to close.</p>
+    <section class="grid">
+      
+      <article class="card" onclick="openBox(0)" tabindex="0" role="button" aria-label="Open Dashboard with Game-of-the-Day Theming fullscreen" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openBox(0)}">
+        <div class="thumb">
+          <img src="screenshots/01_home.png" alt="Dashboard with Game-of-the-Day Theming" loading="lazy">
+          <span class="zoom-tag">Click for fullscreen</span>
+        </div>
+        <div class="meta">
+          <h2>Dashboard with Game-of-the-Day Theming</h2>
+          <p>Automatically samples cover art from your most-played game today to recolor the entire dashboard, with daily/weekly charts and playtime verdicts.</p>
+        </div>
+      </article>
+      <article class="card" onclick="openBox(1)" tabindex="0" role="button" aria-label="Open Per-Game View with Dynamic Cover Palette fullscreen" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openBox(1)}">
+        <div class="thumb">
+          <img src="screenshots/02_game.png" alt="Per-Game View with Dynamic Cover Palette" loading="lazy">
+          <span class="zoom-tag">Click for fullscreen</span>
+        </div>
+        <div class="meta">
+          <h2>Per-Game View with Dynamic Cover Palette</h2>
+          <p>Every game page wears its own cover art colors, showing total hours, sessions, earned trophy grid, easiest trophies left, and squad count.</p>
+        </div>
+      </article>
+      <article class="card" onclick="openBox(2)" tabindex="0" role="button" aria-label="Open Trophy Face-Off — You vs. The Squad fullscreen" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openBox(2)}">
+        <div class="thumb">
+          <img src="screenshots/03_versus.png" alt="Trophy Face-Off — You vs. The Squad" loading="lazy">
+          <span class="zoom-tag">Click for fullscreen</span>
+        </div>
+        <div class="meta">
+          <h2>Trophy Face-Off — You vs. The Squad</h2>
+          <p>Trophy-by-trophy head-to-head matrix across friends with gold crowns for who earned each trophy first (shown here in anonymous Share Mode).</p>
+        </div>
+      </article>
+      <article class="card" onclick="openBox(3)" tabindex="0" role="button" aria-label="Open Platinum Chase fullscreen" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openBox(3)}">
+        <div class="thumb">
+          <img src="screenshots/04_plat_chase.png" alt="Platinum Chase" loading="lazy">
+          <span class="zoom-tag">Click for fullscreen</span>
+        </div>
+        <div class="meta">
+          <h2>Platinum Chase</h2>
+          <p>Surfaces every started platinum within striking distance, sorted by fewest trophies left with direct roadmap and walkthrough links.</p>
+        </div>
+      </article>
+      <article class="card" onclick="openBox(4)" tabindex="0" role="button" aria-label="Open Easy Trophies Hunter fullscreen" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openBox(4)}">
+        <div class="thumb">
+          <img src="screenshots/05_easy_trophies.png" alt="Easy Trophies Hunter" loading="lazy">
+          <span class="zoom-tag">Click for fullscreen</span>
+        </div>
+        <div class="meta">
+          <h2>Easy Trophies Hunter</h2>
+          <p>Finds high-completion unearned base-game trophies across your PS4/PS5 library, automatically deduped across console versions.</p>
+        </div>
+      </article>
+      <article class="card" onclick="openBox(5)" tabindex="0" role="button" aria-label="Open PlayStation Wrapped Story Mode fullscreen" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openBox(5)}">
+        <div class="thumb">
+          <img src="screenshots/06_wrapped.png" alt="PlayStation Wrapped Story Mode" loading="lazy">
+          <span class="zoom-tag">Click for fullscreen</span>
+        </div>
+        <div class="meta">
+          <h2>PlayStation Wrapped Story Mode</h2>
+          <p>11-slide Spotify-Wrapped-style year-in-review story ending on a clean, screenshot-safe summary card.</p>
+        </div>
+      </article>
+    </section>
+    <footer>
+      Built by <a href="https://github.com/jackberrycarter">jackberrycarter</a> · Open source under MIT ·
+      Also see <a href="https://jackberrycarter.github.io/cashline/">Cashline</a>,
+      <a href="https://jackberrycarter.github.io/lifeline/">Lifeline</a>,
+      <a href="https://jackberrycarter.github.io/playline/">Playline</a>, and
+      <a href="https://jackberrycarter.github.io/mission-control/">Mission Control</a>.
+    </footer>
+  </div>
+
+  <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Full-screen screenshot viewer">
+    <div class="lb-top">
+      <div>
+        <div class="lb-title" id="lbTitle"></div>
+        <div class="lb-sub" id="lbSub"></div>
+      </div>
+      <div class="lb-btns">
+        <button class="lb-btn" onclick="step(-1)">&larr; Prev</button>
+        <button class="lb-btn" onclick="step(1)">Next &rarr;</button>
+        <button class="lb-btn" onclick="closeBox()">Close (Esc)</button>
+      </div>
+    </div>
+    <div class="lb-stage" onclick="if(event.target===this)closeBox()">
+      <img id="lbImg" alt="">
+    </div>
+  </div>
+
+<script>
+const ITEMS = [{"src": "screenshots/01_home.png", "title": "Dashboard with Game-of-the-Day Theming", "desc": "Automatically samples cover art from your most-played game today to recolor the entire dashboard, with daily/weekly charts and playtime verdicts."}, {"src": "screenshots/02_game.png", "title": "Per-Game View with Dynamic Cover Palette", "desc": "Every game page wears its own cover art colors, showing total hours, sessions, earned trophy grid, easiest trophies left, and squad count."}, {"src": "screenshots/03_versus.png", "title": "Trophy Face-Off \u2014 You vs. The Squad", "desc": "Trophy-by-trophy head-to-head matrix across friends with gold crowns for who earned each trophy first (shown here in anonymous Share Mode)."}, {"src": "screenshots/04_plat_chase.png", "title": "Platinum Chase", "desc": "Surfaces every started platinum within striking distance, sorted by fewest trophies left with direct roadmap and walkthrough links."}, {"src": "screenshots/05_easy_trophies.png", "title": "Easy Trophies Hunter", "desc": "Finds high-completion unearned base-game trophies across your PS4/PS5 library, automatically deduped across console versions."}, {"src": "screenshots/06_wrapped.png", "title": "PlayStation Wrapped Story Mode", "desc": "11-slide Spotify-Wrapped-style year-in-review story ending on a clean, screenshot-safe summary card."}];
+let idx = 0;
+const lb = document.getElementById('lb');
+function show() {
+  const it = ITEMS[idx];
+  document.getElementById('lbImg').src = it.src;
+  document.getElementById('lbImg').alt = it.title;
+  document.getElementById('lbTitle').textContent = `${it.title} (${idx + 1} / ${ITEMS.length})`;
+  document.getElementById('lbSub').textContent = it.desc;
+}
+function openBox(i) { idx = i; show(); lb.classList.add('on'); }
+function closeBox() { lb.classList.remove('on'); }
+function step(d) { idx = (idx + d + ITEMS.length) % ITEMS.length; show(); }
+document.addEventListener('keydown', e => {
+  if (!lb.classList.contains('on')) return;
+  if (e.key === 'Escape') closeBox();
+  else if (e.key === 'ArrowRight') step(1);
+  else if (e.key === 'ArrowLeft') step(-1);
+});
+</script>
+</body>
+</html>

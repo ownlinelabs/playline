@@ -1,5 +1,7 @@
 # Playline
 
+**[View Full-Screen Screenshot Gallery](https://jackberrycarter.github.io/playline/)**
+
 A self-hosted PlayStation playtime tracker, year-in-review dashboard, trophy
 hunter, and squad leaderboard — running on your own hardware with zero
 subscriptions, zero third-party cloud tracking, and zero external Python
