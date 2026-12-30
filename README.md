@@ -1,13 +1,13 @@
 # Playline
 
+> **Part of Ownline Labs** — *Local-first apps you actually own.*
+
 **[View Full-Screen Screenshot Gallery](https://jackberrycarter.github.io/playline/)**
 
 A self-hosted PlayStation playtime tracker, year-in-review dashboard, trophy
 hunter, and squad leaderboard — running on your own hardware with zero
 subscriptions, zero third-party cloud tracking, and zero external Python
 dependencies.
-
-*(Companion to [Cashline](https://github.com/jackberrycarter/cashline) and [Lifeline](https://github.com/jackberrycarter/lifeline).)*
 
 ## Why this exists
 
@@ -116,6 +116,18 @@ locks down `/img` so it cannot be used as an open image proxy.
 Three stdlib-only Python files (`playline.py`, `server.py`, `friends.py`), one
 self-contained vanilla HTML/CSS/JS frontend (`static/index.html`), and
 vendored fonts (`static/fonts/`) with zero external CDNs.
+
+## The Ownline Labs Suite
+
+Local-first, self-hosted apps built to run on hardware you own — no subscriptions, no cloud lock-in.
+
+| App | Domain | What it does |
+|---|---|---|
+| **[Cashline](https://github.com/jackberrycarter/cashline)** | Money | Household cash-flow register, envelope budget, bank sync & AI Coach |
+| **[Lifeline](https://github.com/jackberrycarter/lifeline)** | Health | Nutrition, weight & workout tracker with label scanning & AI Coach |
+| **[Homeline](https://github.com/jackberrycarter/homeline)** | Home | Home Assistant live-wallpaper dashboard & local private voice stack |
+| **[Streamline](https://github.com/jackberrycarter/streamline)** | Media | Self-managing Plex media autopilot, curation & safe space reclaimer |
+| **Playline** *(this app)* | Gaming | PlayStation playtime tracker, trophy face-offs & squad leaderboard |
 
 ## License
 
